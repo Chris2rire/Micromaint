@@ -1,0 +1,82 @@
+# Micromaint sur le serveur PIE-MAINT
+# Démarrer :           docker compose -f docker/compose.yml --env-file docker/.env up -d --build
+# Voir les journaux :  docker compose -f docker/compose.yml logs -f app
+name: micromaint
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: micromaint
+      POSTGRES_USER: micromaint
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans docker/.env}
+      TZ: Europe/Paris
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U micromaint -d micromaint"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://micromaint:${POSTGRES_PASSWORD}@db:5432/micromaint
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      NEXT_PUBLIC_TZ: Europe/Paris
+      TZ: Europe/Paris
+      # Mettre à false seulement si Micromaint est servi en HTTP simple (sans Caddy/HTTPS).
+      SESSION_SECURE: ${SESSION_SECURE:-true}
+    volumes:
+      - files:/data/files
+    expose:
+      - "3000"
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SERVER_NAME: ${SERVER_NAME:-pie-maint}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+  # Sauvegarde chaque nuit à 2 h : base + fichiers, conservées 30 jours dans ./backups
+  backup:
+    image: postgres:16
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGUSER: micromaint
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: micromaint
+      TZ: Europe/Paris
+      KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
+    volumes:
+      - ${BACKUP_DIR:-./backups}:/backups
+      - files:/data/files:ro
+      - ./backup.sh:/backup.sh:ro
+    entrypoint: ["/bin/sh", "-c", "while true; do now=$$(date +%H%M); if [ \"$$now\" = \"0200\" ]; then sh /backup.sh; sleep 61; fi; sleep 30; done"]
+
+volumes:
+  db-data:
+  files:
+  caddy-data:
+  caddy-config:
