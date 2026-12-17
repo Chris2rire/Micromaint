@@ -1,0 +1,171 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Info } from "lucide-react";
+import { can, requirePermission } from "@/lib/auth";
+import { allowedTransitions, getWorkOrder, openTimer, techniciansFor } from "@/lib/data/workorders";
+import { sql } from "@/lib/db";
+import { Alert, Breadcrumb, Card, DescriptionList } from "@/components/ui/display";
+import { Badge, PriorityIndicator, StatusBadge } from "@/components/ui/badge";
+import { fmtDateTime, fmtMinutes, fmtMoney, toLocalInput, woTypeLabel } from "@/lib/format";
+import { EditWorkOrder, LaborPanel, ReportPanel, StatusActions } from "./wo-panels";
+
+export const metadata = { title: "Bon de travail — Micromaint" };
+
+const typeTone = { corrective: "accent", preventive: "info", regulatory: "warning", improvement: "neutral" } as const;
+const auditLabels: Record<string, string> = {
+  create: "Bon de travail créé", update: "Bon de travail modifié", report: "Compte rendu enregistré",
+  "labor:add": "Temps saisi", "labor:delete": "Temps supprimé",
+};
+const statusWord: Record<string, string> = {
+  draft: "brouillon", planned: "planifié", in_progress: "en cours", waiting_parts: "en attente de pièces", done: "terminé", closed: "clôturé", cancelled: "annulé",
+};
+
+export default async function WorkOrderPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ depuis?: string }> }) {
+  const user = await requirePermission("work_orders", "read");
+  const { id } = await params;
+  const { depuis } = await searchParams;
+  const w = await getWorkOrder(user, id);
+  if (!w) notFound();
+  const manager = can(user, "work_orders", "create");
+  const canUpdate = can(user, "work_orders", "update");
+  const locked = w.status === "closed" || w.status === "cancelled";
+  const [techs, timer, history] = await Promise.all([
+    techniciansFor(user, w.siteId),
+    openTimer(user),
+    sql<{ at: Date; action: string; user: string | null }[]>`
+      select a.at, a.action, u.full_name as user from audit_log a left join users u on u.id = a.user_id
+      where a.entity_type = 'work_order' and a.entity_id = ${w.id} order by a.at desc limit 30`,
+  ]);
+  const techOptions = techs.map((t) => ({ value: t.id, label: t.fullName }));
+  const totalCost = w.laborCostCents + w.partsCostCents + w.subcontractCostCents;
+
+  return (
+    <div className="flex flex-col gap-5">
+      <Breadcrumb items={[{ label: "Bons de travail", href: "/bons" }, { label: w.number }]} />
+      {depuis === "demande" && <Alert tone="success" title={`Bon de travail ${w.number} créé à partir de la demande ${w.requestNumber ?? ""}`} />}
+
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="font-mono text-sm text-muted">{w.number}</p>
+          <h1 className="break-words text-xl font-[650]">{w.title}</h1>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2">
+            <StatusBadge kind="work_order" status={w.status} />
+            <Badge tone={typeTone[w.woType]}>{woTypeLabel[w.woType]}</Badge>
+            <PriorityIndicator level={w.priority} />
+            {w.overdue && <Badge tone="danger" dot>En retard</Badge>}
+          </div>
+        </div>
+        {!locked && manager && (
+          <EditWorkOrder
+            id={w.id}
+            technicians={techOptions}
+            initial={{
+              title: w.title, woType: w.woType, priority: String(w.priority), technicianId: w.assignedTechnicianId ?? "",
+              plannedHours: w.plannedMinutes ? String(w.plannedMinutes / 60).replace(".", ",") : "",
+              dueAt: w.dueAt ? toLocalInput(w.dueAt) : "", description: w.description ?? "", updatedAt: new Date(w.updatedAt).toISOString(),
+            }}
+          />
+        )}
+      </div>
+
+      {locked ? (
+        <Alert tone="info" title={w.status === "closed" ? `Bon de travail clôturé le ${fmtDateTime(w.closedAt)} par ${w.closedBy ?? "—"}` : "Bon de travail annulé"}>
+          Il est en lecture seule.
+        </Alert>
+      ) : (
+        canUpdate && <StatusActions id={w.id} status={w.status} allowed={allowedTransitions(w.status)} canCancel={manager} />
+      )}
+
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_340px]">
+        <div className="flex min-w-0 flex-col gap-5">
+          <Card title="Travail demandé">
+            {w.description ? <p className="whitespace-pre-line break-words">{w.description}</p> : <p className="text-muted">Pas de description.</p>}
+          </Card>
+          <LaborPanel
+            id={w.id}
+            locked={locked}
+            labor={w.labor}
+            isTechnician={!!user.technicianId && canUpdate}
+            myTechnicianId={user.technicianId}
+            myTimer={timer ? { workOrderId: timer.workOrderId, number: timer.number, startedAt: new Date(timer.startedAt).toISOString(), kind: timer.kind } : null}
+            canManageAll={manager}
+            technicians={techOptions}
+          />
+          {locked ? (
+            <Card title="Compte rendu">
+              {w.report ? <p className="whitespace-pre-line break-words">{w.report}</p> : <p className="text-muted">Pas de compte rendu.</p>}
+              {w.downtimeMinutes ? <p className="mt-3 text-sm text-muted">Arrêt de production : {fmtMinutes(w.downtimeMinutes)}</p> : null}
+            </Card>
+          ) : (
+            canUpdate && (
+              <ReportPanel
+                id={w.id}
+                status={w.status}
+                report={w.report ?? ""}
+                downtime={w.downtimeMinutes != null ? String(w.downtimeMinutes) : ""}
+                equipmentStopped={w.equipmentStatus === "stopped"}
+                canClose={canUpdate}
+              />
+            )
+          )}
+        </div>
+
+        <div className="flex flex-col gap-5">
+          <Card title="Détails">
+            <DescriptionList
+              cols={2}
+              items={[
+                {
+                  label: "Équipement",
+                  value: w.equipmentId ? (
+                    <Link href={`/equipements/${w.equipmentId}`} className="text-accent hover:underline">
+                      <span className="font-mono">{w.equipmentCode}</span> {w.equipmentName}
+                    </Link>
+                  ) : null,
+                },
+                { label: "Site", value: w.siteName },
+                { label: "Intervenant", value: w.technician ?? <span className="text-muted">Non affecté</span> },
+                { label: "Échéance", value: w.dueAt ? <span className={w.overdue ? "font-semibold text-danger" : undefined}>{fmtDateTime(w.dueAt)}</span> : null },
+                { label: "Durée prévue", value: w.plannedMinutes ? fmtMinutes(w.plannedMinutes) : null },
+                { label: "Commencé le", value: w.startedAt ? fmtDateTime(w.startedAt) : null },
+                { label: "Terminé le", value: w.finishedAt ? fmtDateTime(w.finishedAt) : null },
+                { label: "Demande d'origine", value: w.requestId ? <Link className="font-mono text-accent hover:underline" href={`/demandes/${w.requestId}`}>{w.requestNumber}</Link> : null },
+                { label: "Créé par", value: w.createdBy ? `${w.createdBy}, le ${fmtDateTime(w.createdAt)}` : fmtDateTime(w.createdAt) },
+              ]}
+            />
+          </Card>
+          {w.status === "closed" && manager && (
+            <Card title="Coûts">
+              <DescriptionList
+                cols={2}
+                items={[
+                  { label: "Main-d'œuvre", value: <span className="tabular">{fmtMoney(w.laborCostCents)}</span> },
+                  { label: "Pièces", value: <span className="tabular">{fmtMoney(w.partsCostCents)}</span> },
+                  { label: "Sous-traitance", value: <span className="tabular">{fmtMoney(w.subcontractCostCents)}</span> },
+                  { label: "Total", value: <strong className="tabular">{fmtMoney(totalCost)}</strong> },
+                ]}
+              />
+            </Card>
+          )}
+          <Card title="Journal">
+            <ol className="flex flex-col gap-2.5">
+              {history.map((h, i) => {
+                const st = h.action.startsWith("status:") ? h.action.slice(7).split("->") : null;
+                return (
+                  <li key={i} className="text-base">
+                    <span className="block text-sm text-muted">{fmtDateTime(h.at)} · {h.user ?? "—"}</span>
+                    {st ? `Statut : ${statusWord[st[0]] ?? st[0]} → ${statusWord[st[1]] ?? st[1]}` : auditLabels[h.action] ?? h.action}
+                  </li>
+                );
+              })}
+              {history.length === 0 && <li className="text-muted">Aucun événement.</li>}
+            </ol>
+          </Card>
+          <p className="flex items-start gap-1.5 text-sm text-muted">
+            <Info className="mt-0.5 size-4 shrink-0" aria-hidden /> Pièces, opérations de gamme, sous-traitance, diagnostic et documents arrivent avec les prochains écrans.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}
