@@ -1,0 +1,79 @@
+feature,area,priority,original,clone,notes
+Connexion par identifiant et mot de passe,authentification,must,yes,no,S01
+Profils et droits par module (admin responsable technicien magasinier demandeur),authentification,must,yes,no,S28
+Restriction des données par site,authentification,should,yes,no,cloisonnement par entité cité dans les avis
+Connexion via annuaire LDAP / Active Directory,authentification,could,yes,no,l'original propose ADFS
+Tableau de bord d'accueil avec widgets (alertes BT du jour DI à valider KPI),accueil,must,yes,no,S02
+Widgets personnalisables et favoris,accueil,should,yes,no,S02
+Création rapide de DI depuis l'accueil,accueil,must,yes,no,S02 S07
+Recherche globale,navigation,must,yes,no,S29
+Arborescence géographique sites emplacements équipements,patrimoine,must,yes,no,S03
+Arborescence fonctionnelle (vue alternative),patrimoine,should,yes,no,S03
+Fiche équipement avec onglets,patrimoine,must,yes,no,S04
+Historique des interventions par équipement,patrimoine,must,yes,no,S04
+Traçabilité des déplacements d'équipement,patrimoine,should,yes,no,MouvementEquipement
+Documents et photos joints,patrimoine,must,yes,no,S04 ; amélioration : glisser-déposer et miniatures
+Étiquettes QR code des équipements,patrimoine,should,yes,no,S30
+Suivi de l'amortissement,patrimoine,could,yes,no,S04
+Champs personnalisés,patrimoine,could,yes,no,
+Import des équipements depuis Excel/CSV,patrimoine,must,unknown,no,indispensable pour démarrer avec un parc existant
+Formulaire de demande d'intervention (équipement symptôme urgence photo),demandes,must,yes,no,S07
+Portail demandeur sans licence (créer et suivre ses DI),demandes,must,yes,no,S08 ; équivalent OM DI Web
+Validation des DI : accepter refuser demander un complément,demandes,must,yes,no,S09
+Transformer une DI en BT,demandes,must,yes,no,S09
+Regrouper plusieurs DI dans un BT,demandes,could,yes,no,interventions groupées
+Notification par e-mail au demandeur,demandes,should,unknown,no,nécessite un serveur SMTP local
+Liste des BT avec filtres et statuts,bons de travail,must,yes,no,S10
+Fiche BT : description opérations temps pièces compte rendu,bons de travail,must,yes,no,S11
+Types de BT correctif préventif réglementaire,bons de travail,must,yes,no,
+Saisie des temps par intervenant (travail et trajet),bons de travail,must,yes,no,
+Sortie de pièces directement sur le BT,bons de travail,must,yes,no,F06
+Diagnostic symptôme cause remède sur le BT,bons de travail,should,yes,no,S11 S17
+Sous-traitance sur le BT,bons de travail,should,yes,no,
+Clôture avec champs obligatoires et calcul du coût,bons de travail,must,yes,no,
+Impression PDF du BT,bons de travail,must,yes,no,S30
+Signature électronique à la clôture,bons de travail,could,yes,no,vu dans DIMO Maint FM
+Planning visuel par intervenant et par jour,planning,must,yes,no,S12
+Glisser-déposer des BT dans le planning,planning,should,yes,no,S12
+Calcul de la charge et alerte de surcharge,planning,should,yes,no,S12
+Contrôle des habilitations lors de l'affectation,planning,could,yes,no,
+Plans préventifs calendaires,préventif,must,yes,no,S14
+Plans préventifs sur compteur,préventif,must,yes,no,S14 S16
+Préventif conditionnel sur mesures (seuils),préventif,should,yes,no,
+Génération automatique des BT préventifs,préventif,must,yes,no,tâche planifiée sur le serveur
+Recalcul de l'échéance à partir de la date de clôture (option),préventif,must,no,no,amélioration : défaut cité dans les avis Capterra
+Gammes opératoires réutilisables,préventif,must,yes,no,S15
+Saisie des relevés de compteurs et de mesures,préventif,must,yes,no,S16
+Graphique d'évolution des mesures,préventif,could,unknown,no,S16
+Arbre de défaillances paramétrable,diagnostic,should,yes,no,S17
+Catalogue d'articles (pièces détachées),stock,must,yes,no,S18 S19
+Multi-magasins et emplacements,stock,must,yes,no,S22
+Mouvements de stock entrée sortie transfert retour,stock,must,yes,no,S20
+Seuil minimum et alerte de rupture,stock,must,yes,no,S18
+Valorisation au coût moyen pondéré,stock,should,yes,no,
+Inventaire avec écarts,stock,should,yes,no,S21
+Pièces associées à un équipement (nomenclature),stock,should,yes,no,
+Scan code-barres / QR pour les mouvements,stock,could,yes,no,
+Proposition de réapprovisionnement,achats,should,yes,no,S23
+Demande d'achat commande réception,achats,should,yes,no,S24 ; la réception crée l'entrée en stock
+Fournisseurs et prix par article,achats,should,yes,no,S25
+Contrats de garantie entretien sous-traitance,contrats,could,yes,no,S25
+Budgets de maintenance,achats,could,yes,no,
+Intervenants avec coût horaire,ressources,must,yes,no,S26
+Compétences et habilitations avec date d'expiration,ressources,should,yes,no,S26
+Indicateurs MTBF MTTR disponibilité,analyses,must,yes,no,S27
+Coûts par équipement (main-d'œuvre pièces sous-traitance),analyses,should,yes,no,S27
+Répartition correctif / préventif et backlog,analyses,should,yes,no,S27
+Export CSV / Excel des listes,analyses,must,yes,no,
+Interface responsive (tablette sur le réseau local),plateforme,must,yes,no,remplace l'application mobile en v1
+Sauvegarde et restauration de la base locale,plateforme,must,unknown,no,obligatoire pour une installation locale
+Multi-langues multi-devises,plateforme,could,yes,no,
+Journal des modifications (audit),plateforme,could,unknown,no,
+API REST documentée,intégrations,could,yes,no,
+Application mobile native avec mode hors ligne,mobile,could,yes,skip,remplacée par le web responsive en v1
+Diagnostic par IA et compte rendu vocal,intelligence,could,yes,skip,hors v1 ; nécessite un modèle externe
+Connecteurs ERP GPAO MES et supervision GTB/GTC,intégrations,could,yes,skip,dépend de vos propres systèmes ; prévoir API et imports
+Hébergement SaaS et certification ISO 27001,plateforme,could,yes,skip,service et non fonction ; la cible est locale
+Module FM (multi-clients devis factures SLA),FM,could,yes,skip,autre produit
+Marque logo textes et écrans DIMO Maint,marque,must,yes,skip,propriété de DIMO ; identité propre via /replica-brand
+Support éditeur et formation,service,could,yes,skip,service et non fonction
