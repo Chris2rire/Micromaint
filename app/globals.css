@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Désactive la palette par défaut de Tailwind : seuls les rôles de Micromaint existent. */
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-white: #ffffff;
+}
+
+/* Rôles de couleur, typographie, rayons, ombres → utilitaires Tailwind (bg-surface, text-muted, rounded-md...). */
+@theme inline {
+  --color-bg: var(--mm-bg);
+  --color-surface: var(--mm-surface);
+  --color-surface-sunken: var(--mm-surface-sunken);
+  --color-border: var(--mm-border);
+  --color-border-strong: var(--mm-border-strong);
+  --color-border-input: var(--mm-border-input);
+  --color-text: var(--mm-text);
+  --color-muted: var(--mm-text-muted);
+  --color-disabled: var(--mm-text-disabled);
+
+  --color-accent: var(--mm-accent);
+  --color-accent-hover: var(--mm-accent-hover);
+  --color-accent-soft: var(--mm-accent-soft);
+  --color-on-accent: var(--mm-on-accent);
+  --color-focus: var(--mm-focus-ring);
+
+  --color-danger: var(--mm-danger);
+  --color-danger-hover: var(--mm-danger-hover);
+  --color-danger-soft: var(--mm-danger-soft);
+  --color-on-danger: var(--mm-on-danger);
+  --color-success: var(--mm-success);
+  --color-success-soft: var(--mm-success-soft);
+  --color-warning: var(--mm-warning);
+  --color-warning-soft: var(--mm-warning-soft);
+  --color-warning-strong: var(--mm-warning-strong);
+  --color-info: var(--mm-info);
+  --color-info-soft: var(--mm-info-soft);
+  --color-neutral: var(--mm-neutral);
+  --color-neutral-soft: var(--mm-neutral-soft);
+
+  --color-sidebar: var(--mm-sidebar-bg);
+  --color-sidebar-hover: var(--mm-sidebar-hover);
+  --color-sidebar-active: var(--mm-sidebar-active);
+  --color-sidebar-text: var(--mm-sidebar-text);
+  --color-sidebar-muted: var(--mm-sidebar-text-muted);
+  --color-overlay: var(--mm-overlay);
+
+  --font-sans: var(--mm-font-sans);
+  --font-mono: var(--mm-font-mono);
+
+  --text-xs: var(--mm-text-xs);
+  --text-xs--line-height: var(--mm-text-xs-lh);
+  --text-sm: var(--mm-text-sm);
+  --text-sm--line-height: var(--mm-text-sm-lh);
+  --text-base: var(--mm-text-base);
+  --text-base--line-height: var(--mm-text-base-lh);
+  --text-md: var(--mm-text-md);
+  --text-md--line-height: var(--mm-text-md-lh);
+  --text-lg: var(--mm-text-lg);
+  --text-lg--line-height: var(--mm-text-lg-lh);
+  --text-xl: var(--mm-text-xl);
+  --text-xl--line-height: var(--mm-text-xl-lh);
+  --text-2xl: var(--mm-text-2xl);
+  --text-2xl--line-height: var(--mm-text-2xl-lh);
+  --text-kpi: var(--mm-text-kpi);
+  --text-kpi--line-height: var(--mm-text-kpi-lh);
+
+  --radius-xs: var(--mm-radius-xs);
+  --radius-sm: var(--mm-radius-sm);
+  --radius-md: var(--mm-radius-md);
+  --radius-lg: var(--mm-radius-lg);
+  --radius-pill: var(--mm-radius-pill);
+
+  --shadow-card: var(--mm-shadow-card);
+  --shadow-pop: var(--mm-shadow-pop);
+  --shadow-modal: var(--mm-shadow-modal);
+
+  --ease-mm: var(--mm-motion-ease);
+}
+
+@layer base {
+  html { color-scheme: light; }
+  body {
+    background: var(--mm-bg);
+    color: var(--mm-text);
+    font-family: var(--mm-font-sans);
+    font-size: var(--mm-text-base);
+    line-height: var(--mm-text-base-lh);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--mm-focus-ring);
+    outline-offset: 2px;
+  }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@keyframes mm-pulse { 50% { opacity: .5; } }
+@keyframes mm-spin { to { transform: rotate(360deg); } }
+@keyframes mm-fade-in { from { opacity: 0; } }
+@keyframes mm-pop-in { from { opacity: 0; transform: translate(-50%, -48%) scale(.97); } }

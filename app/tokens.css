@@ -1,0 +1,101 @@
+/* Généré par scripts/build-tokens.mjs depuis replica/design/tokens.json — ne pas modifier à la main. */
+:root {
+  --mm-bg: #ffffff;
+  --mm-surface: #f4f6f8;
+  --mm-surface-sunken: #e9edf1;
+  --mm-border: #dde2e8;
+  --mm-border-strong: #c3cad3;
+  --mm-border-input: #7b8490;
+  --mm-text: #141a22;
+  --mm-text-muted: #55606d;
+  --mm-text-disabled: #8a939e;
+  --mm-accent: #2456c7;
+  --mm-accent-hover: #1c47a8;
+  --mm-accent-soft: #e7eefc;
+  --mm-on-accent: #ffffff;
+  --mm-focus-ring: #2456c7;
+  --mm-danger: #b8232b;
+  --mm-danger-hover: #9a1c23;
+  --mm-danger-soft: #fdeced;
+  --mm-on-danger: #ffffff;
+  --mm-success: #17704a;
+  --mm-success-soft: #e3f3ea;
+  --mm-warning: #8f5200;
+  --mm-warning-soft: #fff3d6;
+  --mm-warning-strong: #e8a01a;
+  --mm-info: #0b6782;
+  --mm-info-soft: #e1f2f7;
+  --mm-neutral: #3d4653;
+  --mm-neutral-soft: #eceff3;
+  --mm-sidebar-bg: #151c28;
+  --mm-sidebar-hover: #212b3b;
+  --mm-sidebar-active: #2a3a55;
+  --mm-sidebar-text: #e9edf3;
+  --mm-sidebar-text-muted: #a3aebd;
+  --mm-overlay: #0f1520;
+
+  --mm-font-sans: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mm-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --mm-text-xs: 0.75rem;
+  --mm-text-xs-lh: 1rem;
+  --mm-text-xs-w: 500;
+  --mm-text-sm: 0.8125rem;
+  --mm-text-sm-lh: 1.125rem;
+  --mm-text-sm-w: 400;
+  --mm-text-base: 0.875rem;
+  --mm-text-base-lh: 1.25rem;
+  --mm-text-base-w: 400;
+  --mm-text-md: 1rem;
+  --mm-text-md-lh: 1.5rem;
+  --mm-text-md-w: 400;
+  --mm-text-lg: 1.125rem;
+  --mm-text-lg-lh: 1.625rem;
+  --mm-text-lg-w: 600;
+  --mm-text-xl: 1.375rem;
+  --mm-text-xl-lh: 1.75rem;
+  --mm-text-xl-w: 650;
+  --mm-text-2xl: 1.75rem;
+  --mm-text-2xl-lh: 2.125rem;
+  --mm-text-2xl-w: 700;
+  --mm-text-kpi: 2rem;
+  --mm-text-kpi-lh: 2.25rem;
+  --mm-text-kpi-w: 700;
+
+  --mm-radius-xs: 4px;
+  --mm-radius-sm: 6px;
+  --mm-radius-md: 8px;
+  --mm-radius-lg: 12px;
+  --mm-radius-pill: 999px;
+  --mm-shadow-card: 0 1px 2px rgba(15,21,32,.05), 0 1px 3px rgba(15,21,32,.08);
+  --mm-shadow-pop: 0 8px 24px rgba(15,21,32,.14), 0 2px 6px rgba(15,21,32,.08);
+  --mm-shadow-modal: 0 24px 48px rgba(15,21,32,.22);
+  --mm-motion-fast: 120ms;
+  --mm-motion-base: 180ms;
+  --mm-motion-slow: 260ms;
+  --mm-motion-ease: cubic-bezier(.2,.8,.2,1);
+  --mm-size-control-sm: 32px;
+  --mm-size-control-md: 36px;
+  --mm-size-control-lg: 44px;
+  --mm-size-touch-min: 44px;
+  --mm-size-table-row: 40px;
+  --mm-size-table-row-compact: 32px;
+  --mm-size-icon: 16px;
+  --mm-size-icon-lg: 20px;
+  --mm-layout-sidebar: 240px;
+  --mm-layout-sidebar-collapsed: 64px;
+  --mm-layout-header: 56px;
+  --mm-layout-content-max: 1440px;
+  --mm-layout-form-max: 720px;
+  --mm-layout-drawer: 480px;
+  --mm-z-sidebar: 30;
+  --mm-z-header: 40;
+  --mm-z-dropdown: 50;
+  --mm-z-drawer: 60;
+  --mm-z-modal: 70;
+  --mm-z-toast: 80;
+  --mm-z-tooltip: 90;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --mm-motion-fast: 0ms; --mm-motion-base: 0ms; --mm-motion-slow: 0ms; }
+}

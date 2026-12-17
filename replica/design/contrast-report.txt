@@ -1,0 +1,36 @@
+  AAA   17.49:1  text                     on bg                   
+  AAA   16.15:1  text                     on surface              
+  AAA   14.87:1  text                     on surface-sunken       
+  AA     6.40:1  text-muted               on bg                   
+  AA     5.91:1  text-muted               on surface              
+  AA     5.44:1  text-muted               on surface-sunken       
+  AA     6.50:1  on-accent                on accent               
+  AAA    8.35:1  on-accent                on accent-hover         
+  AA     6.50:1  accent                   on bg                   
+  AA     6.00:1  accent                   on surface              
+  AA     5.58:1  accent                   on accent-soft          
+  AAA   15.02:1  text                     on accent-soft          
+  AA     6.34:1  on-danger                on danger               
+  AAA    8.19:1  on-danger                on danger-hover         
+  AA     6.34:1  danger                   on bg                   
+  AA     5.55:1  danger                   on danger-soft          
+  AA     6.08:1  success                  on bg                   
+  AA     5.29:1  success                  on success-soft         
+  AA     6.22:1  warning                  on bg                   
+  AA     5.64:1  warning                  on warning-soft         
+  AA     6.41:1  info                     on bg                   
+  AA     5.57:1  info                     on info-soft            
+  AAA    8.28:1  neutral                  on neutral-soft         
+  AAA    9.55:1  neutral                  on bg                   
+  AAA   14.55:1  sidebar-text             on sidebar-bg           
+  AAA   12.13:1  sidebar-text             on sidebar-hover        
+  AAA    9.74:1  sidebar-text             on sidebar-active       
+  AAA    7.61:1  sidebar-text-muted       on sidebar-bg           
+  PASS   3.79:1  border-input             on bg                   ui
+  PASS   3.50:1  border-input             on surface              ui
+  PASS   6.50:1  focus-ring               on bg                   ui
+  PASS   6.00:1  focus-ring               on surface              ui
+  PASS   7.71:1  warning-strong           on sidebar-bg           ui
+  PASS   5.85:1  danger                   on surface              ui
+
+  34 pairs, 0 failing AA

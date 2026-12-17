@@ -1,0 +1,36 @@
+{
+  "work_order": {
+    "draft": "neutral",
+    "planned": "info",
+    "in_progress": "accent",
+    "waiting_parts": "warning",
+    "done": "success",
+    "closed": "neutral",
+    "cancelled": "neutral"
+  },
+  "work_request": {
+    "new": "accent",
+    "info_requested": "warning",
+    "accepted": "info",
+    "rejected": "danger",
+    "converted": "success",
+    "cancelled": "neutral"
+  },
+  "priority": {
+    "1": "danger",
+    "2": "warning",
+    "3": "neutral",
+    "4": "neutral"
+  },
+  "stock": {
+    "ok": "success",
+    "below_min": "warning",
+    "out": "danger"
+  },
+  "plan": {
+    "draft": "neutral",
+    "active": "success",
+    "suspended": "warning",
+    "overdue": "danger"
+  }
+}
