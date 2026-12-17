@@ -41,6 +41,20 @@ if (-not $pgBin) { throw "PostgreSQL est introuvable dans Program Files. Install
 $psql = Join-Path $pgBin "psql.exe"
 Write-Ok "PostgreSQL : $pgBin"
 
+# Les modules natifs de compilation (lightningcss, Tailwind) ont besoin du runtime Visual C++ 2015-2022 (x64).
+$sys32 = Join-Path $env:WINDIR "System32"
+if (-not ((Test-Path (Join-Path $sys32 "vcruntime140.dll")) -and (Test-Path (Join-Path $sys32 "msvcp140.dll")) -and (Test-Path (Join-Path $sys32 "vcruntime140_1.dll")))) {
+    Write-Warn "Le runtime Microsoft Visual C++ (x64) est absent : installation automatique."
+    $vcFile = Join-Path $env:TEMP "vc_redist.x64.exe"
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    Invoke-WebRequest -UseBasicParsing -Uri "https://aka.ms/vs/17/release/vc_redist.x64.exe" -OutFile $vcFile
+    $vc = Start-Process -FilePath $vcFile -ArgumentList "/install", "/quiet", "/norestart" -Wait -PassThru
+    if ($vc.ExitCode -notin @(0, 1638, 3010)) { throw "Échec de l'installation du runtime Visual C++ (code $($vc.ExitCode)). Installez-le à la main : https://aka.ms/vs/17/release/vc_redist.x64.exe" }
+    Write-Ok "Runtime Visual C++ installé"
+} else {
+    Write-Ok "Runtime Visual C++ présent"
+}
+
 if (-not (Test-Path (Join-Path $Root "package.json"))) { throw "Ce script doit rester dans le dossier windows de Micromaint (package.json introuvable dans $Root)." }
 
 # Port : paramètre, sinon configuration existante, sinon 80.
