@@ -1,0 +1,130 @@
+# Installer Micromaint sur PIE-MAINT (Windows, sans Docker)
+
+Micromaint tourne directement sur Windows avec deux logiciels gratuits, **Node.js** et **PostgreSQL**. Il démarre tout seul avec le serveur, même sans session ouverte. Les utilisateurs l'ouvrent dans leur navigateur à l'adresse **http://pie-maint**.
+
+Durée : environ 30 minutes. Il faut un compte **administrateur** de PIE-MAINT et un **accès à Internet** pendant l'installation.
+
+---
+
+## Étape 1 — Installer Node.js
+
+1. Sur https://nodejs.org, téléchargez la version **LTS** pour Windows (fichier `.msi`, 64 bits).
+2. Lancez-la et gardez les options proposées. Laissez cochée l'option « Add to PATH ».
+3. Si une case « Automatically install the necessary tools » apparaît, laissez-la **décochée** : elle n'est pas utile.
+
+## Étape 2 — Installer PostgreSQL
+
+1. Sur https://www.postgresql.org/download/windows/, cliquez sur « Download the installer ». Prenez une version 16, 17 ou 18 pour Windows x86-64.
+2. Pendant l'installation :
+   - **composants** : gardez *PostgreSQL Server* et *Command Line Tools*. *pgAdmin* est facultatif, *Stack Builder* inutile ;
+   - **mot de passe** du compte `postgres` : choisissez-en un solide et **notez-le**. Il servira à l'étape 4 ;
+   - **port** : laissez `5432` ;
+   - **locale** : laissez la valeur par défaut.
+3. À la fin, décochez « Launch Stack Builder ».
+
+PostgreSQL est installé comme service Windows : il démarre tout seul avec le serveur.
+
+## Étape 3 — Copier Micromaint sur le serveur
+
+1. Sur https://github.com/Chris2rire/Micromaint, cliquez sur **Code → Download ZIP**.
+2. Décompressez l'archive dans `C:\`, puis renommez le dossier `Micromaint-main` en **`C:\Micromaint`**.
+3. Débloquez les fichiers téléchargés. Ouvrez **PowerShell en tant qu'administrateur** (clic droit sur le menu Démarrer → « Terminal (administrateur) » ou « Windows PowerShell (administrateur) »), puis tapez :
+
+   ```powershell
+   Get-ChildItem -Recurse C:\Micromaint | Unblock-File
+   ```
+
+## Étape 4 — Lancer l'installation
+
+Dans la même fenêtre PowerShell (administrateur) :
+
+```powershell
+cd C:\Micromaint
+powershell -ExecutionPolicy Bypass -File .\windows\install.ps1
+```
+
+Le script va :
+1. vérifier Node.js et PostgreSQL ;
+2. vous demander le **mot de passe du compte `postgres`** (étape 2), puis créer la base `micromaint` et son compte avec un mot de passe aléatoire ;
+3. télécharger les composants et compiler Micromaint (quelques minutes) ;
+4. créer les tables et vous demander le **mot de passe du compte `admin`** de Micromaint ;
+5. créer deux tâches planifiées :
+   - « Micromaint », qui démarre l'application avec Windows et la relance si elle s'arrête ;
+   - « Micromaint - sauvegarde », qui sauvegarde la base chaque nuit à 2 h ;
+6. ouvrir le port 80 dans le pare-feu Windows, pour le réseau de l'entreprise uniquement ;
+7. démarrer Micromaint et vérifier qu'il répond.
+
+À la fin, le script affiche l'adresse à donner aux utilisateurs.
+
+**Le port 80 est déjà utilisé ?** C'est souvent le cas si IIS est installé. Relancez avec un autre port :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\windows\install.ps1 -Port 8080
+```
+
+L'adresse devient alors `http://pie-maint:8080`.
+
+**Sauvegardes ailleurs que sur le disque C: ?** Ajoutez par exemple `-BackupDir "D:\Sauvegardes\Micromaint"`. Pour sauvegarder sur un partage réseau (`\\NAS\Sauvegardes\Micromaint`), le service informatique doit donner le droit d'écriture sur ce partage au **compte ordinateur** `PIE-MAINT$`, car les sauvegardes tournent sous le compte SYSTEM.
+
+## Étape 5 — Première connexion et paramétrage
+
+1. Depuis un poste du réseau, ouvrez **http://pie-maint**.
+2. Connectez-vous avec `admin` et le mot de passe choisi à l'étape 4.
+3. Dans **Paramétrage** :
+   - **Sites et emplacements** : renommez « Site principal », puis créez vos bâtiments, ateliers et lignes ;
+   - **Familles** : créez vos familles d'équipements ;
+   - **Utilisateurs** : créez les comptes. Cochez « intervient sur les équipements » pour les techniciens.
+4. Dans **Équipements**, créez vos machines.
+
+Si `http://pie-maint` ne répond pas depuis un poste, essayez avec l'adresse IP du serveur, par exemple `http://192.168.1.20`. Si l'adresse IP fonctionne, demandez au service informatique d'ajouter `pie-maint` dans le DNS.
+
+---
+
+## Au quotidien
+
+| besoin | quoi faire |
+| --- | --- |
+| Voir si Micromaint tourne | Ouvrir `http://localhost/api/health` sur le serveur : la page doit afficher `{"ok":true}`. |
+| Redémarrer Micromaint | Planificateur de tâches → « Micromaint » → clic droit → Fin, puis Exécuter. Redémarrer le serveur fonctionne aussi. |
+| Lire les journaux | Dossier `C:\Micromaint\logs` : les fichiers les plus récents. |
+| Sauvegarder tout de suite | PowerShell (administrateur) : `powershell -ExecutionPolicy Bypass -File C:\Micromaint\windows\backup.ps1` |
+| Vérifier les sauvegardes | Fichier `C:\Micromaint\logs\sauvegardes.log` : une ligne « OK » par nuit. |
+
+## Mettre à jour Micromaint
+
+1. Téléchargez la nouvelle version (ZIP) et décompressez-la **par-dessus** `C:\Micromaint`, en remplaçant les fichiers. Le fichier `windows\micromaint.env` et le dossier `logs` sont conservés.
+2. Débloquez les fichiers : `Get-ChildItem -Recurse C:\Micromaint | Unblock-File`
+3. Lancez :
+
+   ```powershell
+   cd C:\Micromaint
+   powershell -ExecutionPolicy Bypass -File .\windows\update.ps1
+   ```
+
+Le script sauvegarde la base, arrête Micromaint, recompile, met la base à jour et relance l'application.
+
+## Restaurer une sauvegarde
+
+⚠️ Toutes les données actuelles sont remplacées. Le script fait d'abord une sauvegarde de l'état actuel, par précaution.
+
+```powershell
+cd C:\Micromaint
+powershell -ExecutionPolicy Bypass -File .\windows\restore.ps1 -File "C:\Micromaint-Sauvegardes\micromaint_2027-01-15_0200.dump"
+```
+
+## Sécurité : à savoir
+
+- Micromaint est servi en **HTTP** sur le réseau local. Les mots de passe circulent donc en clair entre les postes et le serveur. C'est acceptable sur un réseau d'entreprise fermé. Le HTTPS pourra être ajouté ensuite, avec le certificat de l'entreprise.
+- Le fichier `C:\Micromaint\windows\micromaint.env` contient le mot de passe de la base. Seuls les administrateurs et le compte SYSTEM peuvent le lire.
+- Le pare-feu n'ouvre le port qu'aux réseaux « Domaine » et « Privé », jamais au réseau « Public ».
+
+## En cas de problème
+
+| symptôme | cause probable | solution |
+| --- | --- | --- |
+| « Node.js est introuvable » | PowerShell a été ouvert avant l'installation de Node.js. | Fermer puis rouvrir PowerShell en administrateur. |
+| « Connexion à PostgreSQL refusée » | Mauvais mot de passe du compte `postgres`. | Relancer `install.ps1` avec le bon mot de passe. |
+| « Le port 80 est déjà utilisé » | IIS ou un autre site web tourne sur le serveur. | Relancer avec `-Port 8080`. |
+| Échec pendant « npm ci » | Pas d'accès à Internet, ou proxy d'entreprise. | Vérifier l'accès à `registry.npmjs.org` ; avec un proxy : `npm config set proxy http://proxy:port` puis `npm config set https-proxy http://proxy:port`. |
+| La page ne s'ouvre pas depuis les postes, mais `http://localhost` fonctionne sur le serveur | Pare-feu ou nom de serveur. | Essayer l'adresse IP ; vérifier que le réseau du serveur est en profil « Domaine » ou « Privé ». |
+| « Une erreur est survenue » dans Micromaint | Voir le journal. | Dernier fichier `*_erreurs.log` dans `C:\Micromaint\logs`. |

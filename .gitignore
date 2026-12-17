@@ -43,3 +43,5 @@ yarn-error.log*
 next-env.d.ts
 /docker/backups
 /docker/.env
+/windows/micromaint.env
+/logs

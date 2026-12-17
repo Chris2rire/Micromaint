@@ -6,7 +6,8 @@ Logiciel de gestion de la maintenance (GMAO) installé sur un serveur de l'entre
 
 ## Installer sur le serveur (PIE-MAINT)
 
-Voir **[docs/INSTALLATION.md](docs/INSTALLATION.md)** : installation avec Docker, première connexion, sauvegardes, mises à jour.
+- **Windows, sans Docker (choix retenu pour PIE-MAINT)** : **[docs/INSTALLATION-WINDOWS.md](docs/INSTALLATION-WINDOWS.md)** — Node.js + PostgreSQL, scripts dans `windows/`.
+- Linux ou Windows avec Docker : [docs/INSTALLATION.md](docs/INSTALLATION.md).
 
 ## Démarrer en développement
 
