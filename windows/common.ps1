@@ -103,12 +103,21 @@ function Wait-Healthy([int]$Port, [int]$Seconds = 90) {
 # Compilation : dépendances, build Next.js en mode autonome, copie des fichiers statiques.
 function Build-Micromaint {
     Push-Location $Root
+    # NODE_ENV=production (lu dans micromaint.env) ferait ignorer à npm les outils de compilation
+    # (Tailwind, TypeScript…) : on le retire le temps de l'installation et de la compilation.
+    $savedNodeEnv = $env:NODE_ENV
+    Remove-Item env:NODE_ENV -ErrorAction SilentlyContinue
+    Remove-Item env:npm_config_production -ErrorAction SilentlyContinue
+    Remove-Item env:npm_config_omit -ErrorAction SilentlyContinue
     try {
         $env:NEXT_TELEMETRY_DISABLED = "1"
         $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
-        # --include=dev : NODE_ENV=production (lu dans micromaint.env) ferait sinon ignorer les outils de compilation
-        # (Tailwind, TypeScript…), d'où l'erreur « Cannot find module '@tailwindcss/postcss' ».
-        Invoke-Checked "npm.cmd" @("ci", "--include=dev", "--no-audit", "--no-fund") "installation des dépendances (npm ci)"
+        Invoke-Checked "npm.cmd" @("ci", "--include=dev", "--include=optional", "--no-audit", "--no-fund") "installation des dépendances (npm ci)"
+        if (-not (Test-Path (Join-Path $Root "node_modules\@tailwindcss\postcss\package.json"))) {
+            $omit = "$(& npm.cmd config get omit)".Trim()
+            throw "Les outils de compilation n'ont pas été installés (node_modules\@tailwindcss\postcss absent). Réglage npm « omit » actuel : [$omit]. Corrigez avec : npm config delete omit ; npm config delete production ; puis relancez ce script."
+        }
+        Write-Ok "Dépendances installées"
         Invoke-Checked "npm.cmd" @("run", "build") "compilation de Micromaint (npm run build)"
         $staticDest = Join-Path $AppDir ".next\static"
         if (Test-Path $staticDest) { Remove-Item -Recurse -Force $staticDest }
@@ -116,7 +125,10 @@ function Build-Micromaint {
         $publicDest = Join-Path $AppDir "public"
         if (Test-Path $publicDest) { Remove-Item -Recurse -Force $publicDest }
         Copy-Item -Recurse -Force (Join-Path $Root "public") $publicDest
-    } finally { Pop-Location }
+    } finally {
+        if ($savedNodeEnv) { $env:NODE_ENV = $savedNodeEnv }
+        Pop-Location
+    }
 }
 
 function Invoke-Migrations {
