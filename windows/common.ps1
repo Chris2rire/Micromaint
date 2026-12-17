@@ -118,7 +118,9 @@ function Build-Micromaint {
             throw "Les outils de compilation n'ont pas été installés (node_modules\@tailwindcss\postcss absent). Réglage npm « omit » actuel : [$omit]. Corrigez avec : npm config delete omit ; npm config delete production ; puis relancez ce script."
         }
         Write-Ok "Dépendances installées"
-        Invoke-Checked "npm.cmd" @("run", "build") "compilation de Micromaint (npm run build)"
+        # Sous Windows, Turbopack (compilateur par défaut de Next.js 16) ne trouve pas toujours les modules PostCSS :
+        # on compile avec webpack, plus lent mais fiable.
+        Invoke-Checked "npm.cmd" @("run", "build:webpack") "compilation de Micromaint (npm run build:webpack)"
         $staticDest = Join-Path $AppDir ".next\static"
         if (Test-Path $staticDest) { Remove-Item -Recurse -Force $staticDest }
         Copy-Item -Recurse -Force (Join-Path $Root ".next\static") $staticDest
