@@ -1,36 +1,36 @@
 feature,area,priority,original,clone,notes
-Connexion par identifiant et mot de passe,authentification,must,yes,no,S01
-Profils et droits par module (admin responsable technicien magasinier demandeur),authentification,must,yes,no,S28
-Restriction des données par site,authentification,should,yes,no,cloisonnement par entité cité dans les avis
+Connexion par identifiant et mot de passe,authentification,must,yes,yes,"S01 | S01 ; sessions argon2id, blocage après 5 échecs ; changement de mot de passe dans Mon compte"
+Profils et droits par module (admin responsable technicien magasinier demandeur),authentification,must,yes,partial,S28 | 5 profils et droits appliqués partout ; matrice de droits non modifiable à l'écran
+Restriction des données par site,authentification,should,yes,yes,cloisonnement par entité cité dans les avis | toutes les requêtes filtrées par les sites de l'utilisateur
 Connexion via annuaire LDAP / Active Directory,authentification,could,yes,no,l'original propose ADFS
-Tableau de bord d'accueil avec widgets (alertes BT du jour DI à valider KPI),accueil,must,yes,no,S02
+Tableau de bord d'accueil avec widgets (alertes BT du jour DI à valider KPI),accueil,must,yes,partial,"S02 | S02 par profil : compteurs, mes BT, DI à traiter, retards ; widgets non déplaçables"
 Widgets personnalisables et favoris,accueil,should,yes,no,S02
-Création rapide de DI depuis l'accueil,accueil,must,yes,no,S02 S07
-Recherche globale,navigation,must,yes,no,S29
-Arborescence géographique sites emplacements équipements,patrimoine,must,yes,no,S03
-Arborescence fonctionnelle (vue alternative),patrimoine,should,yes,no,S03
-Fiche équipement avec onglets,patrimoine,must,yes,no,S04
-Historique des interventions par équipement,patrimoine,must,yes,no,S04
-Traçabilité des déplacements d'équipement,patrimoine,should,yes,no,MouvementEquipement
+Création rapide de DI depuis l'accueil,accueil,must,yes,yes,S02 S07 | bouton « Nouvelle demande » permanent dans l'en-tête
+Recherche globale,navigation,must,yes,partial,"S29 | S29 page de résultats (équipements, BT, DI) ; pas encore de palette Ctrl+K"
+Arborescence géographique sites emplacements équipements,patrimoine,must,yes,yes,S03 | S03
+Arborescence fonctionnelle (vue alternative),patrimoine,should,yes,partial,S03 | sous-équipements affichés dans l'arbre et la fiche ; pas de vue fonctionnelle séparée
+Fiche équipement avec onglets,patrimoine,must,yes,partial,"S04 | S04 Général + Historique ; Préventif, Pièces, Documents à venir"
+Historique des interventions par équipement,patrimoine,must,yes,yes,"S04 | S04 chronologie BT, DI, déplacements"
+Traçabilité des déplacements d'équipement,patrimoine,should,yes,yes,MouvementEquipement | equipment_moves écrit à chaque changement d'emplacement
 Documents et photos joints,patrimoine,must,yes,no,S04 ; amélioration : glisser-déposer et miniatures
 Étiquettes QR code des équipements,patrimoine,should,yes,no,S30
 Suivi de l'amortissement,patrimoine,could,yes,no,S04
 Champs personnalisés,patrimoine,could,yes,no,
 Import des équipements depuis Excel/CSV,patrimoine,must,unknown,no,indispensable pour démarrer avec un parc existant
-Formulaire de demande d'intervention (équipement symptôme urgence photo),demandes,must,yes,no,S07
-Portail demandeur sans licence (créer et suivre ses DI),demandes,must,yes,no,S08 ; équivalent OM DI Web
-Validation des DI : accepter refuser demander un complément,demandes,must,yes,no,S09
-Transformer une DI en BT,demandes,must,yes,no,S09
+Formulaire de demande d'intervention (équipement symptôme urgence photo),demandes,must,yes,partial,S07 | S07 sans photo (pièces jointes à venir)
+Portail demandeur sans licence (créer et suivre ses DI),demandes,must,yes,partial,S08 ; équivalent OM DI Web | profil Demandeur : Mes demandes + nouvelle demande ; pas de portail séparé
+Validation des DI : accepter refuser demander un complément,demandes,must,yes,yes,S09 | S09 accepter / refuser (motif obligatoire) / demander une précision + réponse du demandeur
+Transformer une DI en BT,demandes,must,yes,yes,S09 | S09 en une transaction
 Regrouper plusieurs DI dans un BT,demandes,could,yes,no,interventions groupées
 Notification par e-mail au demandeur,demandes,should,unknown,no,nécessite un serveur SMTP local
-Liste des BT avec filtres et statuts,bons de travail,must,yes,no,S10
-Fiche BT : description opérations temps pièces compte rendu,bons de travail,must,yes,no,S11
-Types de BT correctif préventif réglementaire,bons de travail,must,yes,no,
-Saisie des temps par intervenant (travail et trajet),bons de travail,must,yes,no,
+Liste des BT avec filtres et statuts,bons de travail,must,yes,yes,"S10 | S10 tableau (cartes sous 1024 px), vues Ouverts / Mes BT / En retard / Clôturés"
+Fiche BT : description opérations temps pièces compte rendu,bons de travail,must,yes,partial,"S11 | S11 description, temps, compte rendu, journal ; opérations et pièces à venir"
+Types de BT correctif préventif réglementaire,bons de travail,must,yes,yes,
+Saisie des temps par intervenant (travail et trajet),bons de travail,must,yes,yes,chronomètre (un seul ouvert par personne) + saisie manuelle
 Sortie de pièces directement sur le BT,bons de travail,must,yes,no,F06
 Diagnostic symptôme cause remède sur le BT,bons de travail,should,yes,no,S11 S17
 Sous-traitance sur le BT,bons de travail,should,yes,no,
-Clôture avec champs obligatoires et calcul du coût,bons de travail,must,yes,no,
+Clôture avec champs obligatoires et calcul du coût,bons de travail,must,yes,yes,"compte rendu obligatoire, au moins un temps, coûts figés, remise en service de l'équipement"
 Impression PDF du BT,bons de travail,must,yes,no,S30
 Signature électronique à la clôture,bons de travail,could,yes,no,vu dans DIMO Maint FM
 Planning visuel par intervenant et par jour,planning,must,yes,no,S12
@@ -59,16 +59,16 @@ Demande d'achat commande réception,achats,should,yes,no,S24 ; la réception cr�
 Fournisseurs et prix par article,achats,should,yes,no,S25
 Contrats de garantie entretien sous-traitance,contrats,could,yes,no,S25
 Budgets de maintenance,achats,could,yes,no,
-Intervenants avec coût horaire,ressources,must,yes,no,S26
+Intervenants avec coût horaire,ressources,must,yes,partial,S26 | créés depuis Paramétrage > Utilisateurs ; écran S26 à venir
 Compétences et habilitations avec date d'expiration,ressources,should,yes,no,S26
 Indicateurs MTBF MTTR disponibilité,analyses,must,yes,no,S27
 Coûts par équipement (main-d'œuvre pièces sous-traitance),analyses,should,yes,no,S27
 Répartition correctif / préventif et backlog,analyses,should,yes,no,S27
 Export CSV / Excel des listes,analyses,must,yes,no,
-Interface responsive (tablette sur le réseau local),plateforme,must,yes,no,remplace l'application mobile en v1
-Sauvegarde et restauration de la base locale,plateforme,must,unknown,no,obligatoire pour une installation locale
+Interface responsive (tablette sur le réseau local),plateforme,must,yes,yes,"remplace l'application mobile en v1 | vérifié à 390, 820 et 1440 px"
+Sauvegarde et restauration de la base locale,plateforme,must,unknown,partial,obligatoire pour une installation locale | sauvegarde nocturne Docker + restauration documentée ; pas de bouton dans l'application
 Multi-langues multi-devises,plateforme,could,yes,no,
-Journal des modifications (audit),plateforme,could,unknown,no,
+Journal des modifications (audit),plateforme,could,unknown,partial,"audit_log écrit pour équipements, DI, BT, utilisateurs ; affiché sur DI et BT"
 API REST documentée,intégrations,could,yes,no,
 Application mobile native avec mode hors ligne,mobile,could,yes,skip,remplacée par le web responsive en v1
 Diagnostic par IA et compte rendu vocal,intelligence,could,yes,skip,hors v1 ; nécessite un modèle externe

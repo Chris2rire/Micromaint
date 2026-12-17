@@ -10,13 +10,13 @@ PC ou une tablette. Rien n'est hébergé dans le cloud.
 
 | couche | choix | pourquoi |
 | --- | --- | --- |
-| application web | **Next.js 15 (App Router) + TypeScript**, mode `standalone` | Interface et serveur dans un seul projet et un seul langage. Fonctionne sans Vercel (`node server.js`). Très documenté. |
+| application web | **Next.js 16 (App Router) + TypeScript + React 19.3**, mode `standalone` | Interface et serveur dans un seul projet et un seul langage. Fonctionne sans Vercel (`node server.js`). Passé de 15.5 à 16.5 pendant la construction, pour corriger un défaut de rafraîchissement après les actions serveur (voir `build-log.md`). |
 | interface | **Tailwind CSS** + jetons de `/replica-design`, composants **shadcn/ui** (Radix) | Composants accessibles (modales, listes, onglets) dont on possède le code. Pas de licence. |
 | tableaux | **TanStack Table** | Tri, filtres, pagination côté serveur, colonnes configurables (S06, S10, S18…). |
 | planning | grille maison + **dnd-kit** | Le glisser-déposer par intervenant et par jour (S12). Les calendriers « ressources » prêts à l'emploi sont payants. |
 | graphiques | **Recharts** | Courbes de mesures (S16) et indicateurs (S27). |
 | base de données | **PostgreSQL 16** | Une seule base. Contraintes fortes (unicité du préventif, stock jamais négatif), recherche `pg_trgm`, sauvegarde simple avec `pg_dump`. |
-| accès aux données | **Drizzle ORM** + migrations SQL | Le SQL reste lisible. `replica/schema.sql` est la première migration. |
+| accès aux données | **SQL direct avec le client `postgres`** (requêtes paramétrées, dans `lib/data/`) + migrations SQL numérotées (`db/migrations`, `scripts/migrate.mjs`) | Choix revu à la construction : le schéma existait déjà en SQL, et le SQL écrit à la main reste plus lisible qu'une couche ORM pour ces requêtes (droits par site, transactions avec verrous). Le typage se fait dans les fonctions de `lib/data/`. |
 | authentification | **sessions maison** : mot de passe haché en **argon2id**, cookie `httpOnly` + table `sessions` ; **LDAP / Active Directory** en option (`ldapts`) | Pas de service externe. Comptes locaux par défaut, annuaire de l'entreprise si besoin. |
 | autorisations | **vérification dans la couche de données** : `can(user, module, action, siteId)` appelée par chaque requête | Pas de RLS. Un seul endroit à tester. Le filtre par site est ajouté automatiquement aux requêtes. |
 | paiements | **aucun** | Outil interne. |
@@ -24,7 +24,7 @@ PC ou une tablette. Rien n'est hébergé dans le cloud.
 | tâches planifiées | **processus « worker »** du même code (`node-cron`), verrou `pg_advisory_lock` | Génération du préventif, alertes, purge des sessions, sauvegardes. Pas de service cloud. |
 | fichiers | **disque du serveur** (volume `/data/files`), miniatures avec **sharp** | Photos et documents. Taille limitée à 25 Mo, images compressées à l'envoi. |
 | PDF et QR | **@react-pdf/renderer**, **qrcode** | Impression des BT et des étiquettes (S30). |
-| installation | **Docker Compose** : `app`, `worker`, `db`, `caddy` | Une commande pour installer ou mettre à jour, sous Linux ou sous Windows (Docker Desktop + WSL2). Caddy sert l'application en HTTPS sur le réseau local. |
+| installation | **Docker Compose** : `app`, `db`, `caddy`, `backup` (le `worker` arrivera avec le préventif) ; serveur cible **PIE-MAINT** | Une commande pour installer ou mettre à jour, sous Linux ou sous Windows (Docker Desktop + WSL2). Caddy sert l'application en HTTPS sur le réseau local. |
 | sauvegarde | `pg_dump` chaque nuit + copie de `/data/files`, conservation 30 jours | Indispensable en local : personne d'autre ne sauvegarde. |
 | tests | **Vitest** (logique : préventif, stock, coûts) + **Playwright** (parcours) | Utilisés par `/replica-test`. |
 
@@ -100,6 +100,8 @@ Contraintes « dures » trouvées dans la recon et réglées en base, pas dans l
 | un coût de BT qui change après la clôture | coûts figés dans `work_orders.*_cost_cents` à la clôture ; le coût horaire est figé dans chaque ligne de temps |
 
 ## API
+
+Note de construction : les écrans utilisent des **actions serveur** (`app/**/actions.ts`) qui appellent les mêmes fonctions de `lib/data/`. Les routes REST listées ci-dessous seront exposées sous `/api` quand une intégration externe (ERP, Power BI) en aura besoin ; aujourd'hui seule `/api/health` existe.
 
 Routes REST sous `/api`, au format JSON. Chaque route appelle `can()`. Les pages
 lisent les données directement côté serveur avec les mêmes fonctions. Les

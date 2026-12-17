@@ -1,0 +1,33 @@
+# Journal de construction — Micromaint
+
+Écrans vérifiés par le test de bout en bout `tests/e2e/parcours.mjs` (Playwright) : à 1440 px, 820 px (tablette) et 390 px (téléphone), sans erreur dans la console et sans débordement horizontal. Captures dans `replica/clone-screens/`.
+
+| ID | date | état | ce qui manque | ce qui a été plus dur que prévu |
+| --- | --- | --- | --- | --- |
+| coquille | 2026-12-17 | fait | — | Les 30 routes existent ; les écrans non construits affichent une page « en cours de construction » protégée par les droits. |
+| S01 Connexion | 2026-12-17 | fait | LDAP / Active Directory (could) | Le client PostgreSQL renommait les clés JSON des droits (work_requests → workRequests) : les droits sont maintenant lus en texte. |
+| S02 Accueil | 2026-12-17 | partiel | widgets déplaçables, favoris | Contenu différent selon le profil (demandeur, technicien, responsable). |
+| S03 Équipements | 2026-12-17 | fait | import Excel (bouton désactivé) | — |
+| S04 Fiche équipement | 2026-12-17 | partiel | onglets Préventif, Pièces, Documents, Amortissement | — |
+| S05 Création / modification | 2026-12-17 | fait | champs personnalisés (could) | React 19 vide les formulaires après envoi : tous les formulaires passent maintenant par `useFormAction`, qui garde la saisie en cas d'erreur. |
+| S06 Liste des DI | 2026-12-17 | fait | actions groupées | — |
+| S07 Nouvelle DI | 2026-12-17 | partiel | photo, scan QR | Sélecteur d'équipement avec recherche au clavier (combobox) écrit sur mesure. |
+| S08 Portail demandeur | 2026-12-17 | partiel | page séparée sans menu | Assuré par le profil Demandeur (menu réduit à Accueil + Demandes). |
+| S09 Fiche DI / validation | 2026-12-17 | fait | — | — |
+| S10 Liste des BT | 2026-12-17 | fait | export, kanban | Vue en cartes sous 1024 px. |
+| S11 Fiche BT | 2026-12-17 | partiel | opérations de gamme, pièces, sous-traitance, diagnostic, documents, impression PDF | **Blocage intermittent** : après certaines actions, l'écran ne se mettait pas à jour (environ 1 fois sur 5), alors que la base était à jour. Cause : un défaut de React 19.1 / Next.js 15.5 avec les actions serveur très rapides. Corrigé en passant à **Next.js 16.5 / React 19.3** (0 échec sur 50 essais ensuite). |
+| S28 Paramétrage | 2026-12-17 | partiel | matrice des profils, listes de référence (types, priorités), magasins, diagnostic | Ajouté plus tôt que prévu : sans lui, une installation neuve sur PIE-MAINT ne permettait pas de créer les comptes. |
+| S29 Recherche | 2026-12-17 | partiel | palette Ctrl+K | — |
+| Mon compte | 2026-12-17 | fait | — | Changement de mot de passe. |
+| Installation | 2026-12-17 | partiel | test réel de l'image Docker | Dockerfile, compose, Caddy (HTTPS), sauvegarde et guide sont écrits. Le mode autonome a été testé hors Docker (migrations, premier admin, démarrage, santé). L'image n'a pas pu être construite ici (Docker Hub inaccessible depuis l'environnement de travail). |
+
+## Fonctions « must »
+
+11 faites, 9 partielles, 17 à faire (sur 37).
+
+## Prochain lot (ordre de `architecture.md`)
+
+1. Préventif : gammes S15, plans S13/S14, relevés S16, tâche automatique de génération des BT.
+2. Stock : articles S18/S19, magasins S22, mouvements S20, pièces sur le BT.
+3. Pièces jointes (photos de DI et de BT) et impression PDF des BT.
+4. Planning S12, puis indicateurs S27.
