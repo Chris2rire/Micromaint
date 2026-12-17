@@ -106,7 +106,9 @@ function Build-Micromaint {
     try {
         $env:NEXT_TELEMETRY_DISABLED = "1"
         $env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
-        Invoke-Checked "npm.cmd" @("ci", "--no-audit", "--no-fund") "installation des dépendances (npm ci)"
+        # --include=dev : NODE_ENV=production (lu dans micromaint.env) ferait sinon ignorer les outils de compilation
+        # (Tailwind, TypeScript…), d'où l'erreur « Cannot find module '@tailwindcss/postcss' ».
+        Invoke-Checked "npm.cmd" @("ci", "--include=dev", "--no-audit", "--no-fund") "installation des dépendances (npm ci)"
         Invoke-Checked "npm.cmd" @("run", "build") "compilation de Micromaint (npm run build)"
         $staticDest = Join-Path $AppDir ".next\static"
         if (Test-Path $staticDest) { Remove-Item -Recurse -Force $staticDest }
