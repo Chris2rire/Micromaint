@@ -134,3 +134,35 @@ export const Textarea = React.forwardRef<HTMLTextAreaElement, React.TextareaHTML
   },
 );
 Textarea.displayName = "Textarea";
+
+/** Liste déroulante native : soumise avec le formulaire, idéale sur tablette (sélecteur du système). */
+export const NativeSelect = React.forwardRef<
+  HTMLSelectElement,
+  React.SelectHTMLAttributes<HTMLSelectElement> & { options: { value: string; label: string }[]; placeholder?: string }
+>(({ className, id, options, placeholder, ...props }, ref) => {
+  const f = useField();
+  return (
+    <div className="relative">
+      <select
+        ref={ref}
+        id={id ?? f?.id}
+        aria-describedby={f?.describedBy}
+        aria-invalid={f?.invalid || undefined}
+        required={f?.required}
+        className={cn(controlBase, "h-9 appearance-none pr-9 max-lg:h-11 max-lg:text-md", className)}
+        {...props}
+      >
+        {placeholder !== undefined && <option value="">{placeholder}</option>}
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.label}
+          </option>
+        ))}
+      </select>
+      <svg aria-hidden viewBox="0 0 24 24" className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-muted" fill="none" stroke="currentColor" strokeWidth="2">
+        <path d="m6 9 6 6 6-6" />
+      </svg>
+    </div>
+  );
+});
+NativeSelect.displayName = "NativeSelect";

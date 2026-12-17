@@ -1,0 +1,7 @@
+node_modules
+.next
+.git
+replica
+docker/backups
+docker/.env
+.env*

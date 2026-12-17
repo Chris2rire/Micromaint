@@ -66,7 +66,7 @@ export default function DesignPage() {
   const colors = Object.entries(tokens.color).filter(([k]) => !k.startsWith("_"));
 
   return (
-    <AppShell current="/">
+    <AppShell nav={[{ label: "Accueil", href: "/", icon: "home", group: "" }, { label: "Demandes", href: "/demandes", icon: "inbox", group: "Interventions", count: 4 }, { label: "Bons de travail", href: "/bons", icon: "wo", group: "Interventions" }, { label: "Équipements", href: "/equipements", icon: "factory", group: "Patrimoine" }, { label: "Système de design", href: "/design", icon: "settings", group: "Pilotage" }]} user={{ fullName: "Claire Martin", roleLabel: "Responsable maintenance" }}>
       <div className="flex flex-col gap-8 pb-24">
         <div className="flex flex-col gap-3">
           <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Système de design" }]} />
@@ -226,7 +226,7 @@ export default function DesignPage() {
         </Section>
 
         <Section id="fiche" title="Fiche, onglets, arborescence">
-          <div className="grid gap-4 lg:grid-cols-[300px_1fr]">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-[300px_1fr]">
             <Card title="Patrimoine">
               <Tree
                 label="Arborescence du patrimoine"

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronDown, ChevronRight, Building2, Factory, MapPin, Cog, Layers, Check } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { Checkbox } from "./checkbox";
@@ -51,7 +52,7 @@ export function DataTable<R extends { id: string; overdue?: boolean }>({
           </button>
         </div>
       )}
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full border-collapse text-base">
           <caption className="sr-only">{caption}</caption>
           <thead className="bg-surface">
@@ -153,12 +154,17 @@ export function DataTable<R extends { id: string; overdue?: boolean }>({
 
 /* ---------------- Tree (arborescence du patrimoine) ---------------- */
 
-export type TreeNode = { id: string; label: string; code?: string; kind: "site" | "building" | "zone" | "line" | "equipment"; children?: TreeNode[]; stopped?: boolean };
-const kindIcon = { site: Factory, building: Building2, zone: MapPin, line: Layers, equipment: Cog };
+export type TreeNode = { id: string; label: string; code?: string; kind: "site" | "building" | "floor" | "zone" | "line" | "other" | "equipment"; href?: string; children?: TreeNode[]; stopped?: boolean };
+const kindIcon = { site: Factory, building: Building2, floor: Building2, zone: MapPin, line: Layers, other: MapPin, equipment: Cog };
 
 export function Tree({ nodes, label, defaultExpanded = [] }: { nodes: TreeNode[]; label: string; defaultExpanded?: string[] }) {
   const [open, setOpen] = React.useState<Set<string>>(new Set(defaultExpanded));
   const [selected, setSelected] = React.useState<string | null>(null);
+  const router = useRouter();
+  const choose = (n: TreeNode) => {
+    setSelected(n.id);
+    if (n.href) router.push(n.href);
+  };
   const toggle = (id: string) => {
     const n = new Set(open);
     if (n.has(id)) n.delete(id);
@@ -173,12 +179,23 @@ export function Tree({ nodes, label, defaultExpanded = [] }: { nodes: TreeNode[]
       return (
         <li key={n.id} role="treeitem" aria-expanded={has ? isOpen : undefined} aria-selected={selected === n.id} aria-level={level + 1}>
           <div
-            tabIndex={selected === n.id || (!selected && level === 0) ? 0 : -1}
-            onClick={() => setSelected(n.id)}
+            data-tree-row
+            tabIndex={0}
+            onClick={() => (n.href ? choose(n) : n.children?.length ? toggle(n.id) : setSelected(n.id))}
             onKeyDown={(e) => {
               if (e.key === "ArrowRight" && has && !isOpen) toggle(n.id);
               if (e.key === "ArrowLeft" && has && isOpen) toggle(n.id);
-              if (e.key === "Enter" || e.key === " ") setSelected(n.id);
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                if (n.href) choose(n);
+                else if (has) toggle(n.id);
+              }
+              if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+                e.preventDefault();
+                const all = Array.from(e.currentTarget.closest("[role=tree]")!.querySelectorAll<HTMLElement>("[data-tree-row]"));
+                const i = all.indexOf(e.currentTarget);
+                all[e.key === "ArrowDown" ? Math.min(i + 1, all.length - 1) : Math.max(i - 1, 0)]?.focus();
+              }
             }}
             style={{ paddingLeft: 8 + level * 16 }}
             className={cn(
