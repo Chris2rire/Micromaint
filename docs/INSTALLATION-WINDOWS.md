@@ -105,6 +105,17 @@ Si `http://pie-maint` ne répond pas depuis un poste, essayez avec l'adresse IP 
 
 Le script sauvegarde la base, arrête Octopus, recompile, met la base à jour et relance l'application.
 
+### Mise à jour sans toucher à la base de données
+
+Quand une version n'apporte que des écrans ou des corrections (aucun nouveau fichier dans `db\migrations`), vous pouvez la mettre en place sans sauvegarde ni modification de la base :
+
+```powershell
+cd C:\Octopus
+powershell -ExecutionPolicy Bypass -File .\windows\update.ps1 -SansBase
+```
+
+Le script vérifie d'abord que la version ne demande aucun changement de base. Sinon, il s'arrête sans rien modifier et vous demande de relancer sans `-SansBase`.
+
 ## Restaurer une sauvegarde
 
 ⚠️ Toutes les données actuelles sont remplacées. Le script fait d'abord une sauvegarde de l'état actuel, par précaution.
