@@ -9,7 +9,7 @@ import { EquipmentTable } from "./equipment-table";
 import { FilterLink } from "@/components/filter-link";
 import { cn } from "@/lib/cn";
 
-export const metadata = { title: "Équipements — Micromaint" };
+export const metadata = { title: "Équipements — Octopus" };
 
 export default async function EquipmentPage({ searchParams }: { searchParams: Promise<{ q?: string; statut?: string; vue?: string }> }) {
   const user = await requirePermission("equipment", "read");

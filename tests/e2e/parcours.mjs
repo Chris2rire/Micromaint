@@ -16,7 +16,7 @@ const watch = (p, tag) => {
 async function login(p, user) {
   await go(p, BASE + "/login");
   await p.getByLabel("Identifiant").fill(user);
-  await p.getByLabel("Mot de passe").fill("micromaint");
+  await p.getByLabel("Mot de passe").fill("octopus");
   await p.getByRole("button", { name: "Se connecter" }).click();
   await p.waitForURL((u) => !u.pathname.startsWith("/login"));
 }

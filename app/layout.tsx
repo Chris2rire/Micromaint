@@ -5,7 +5,7 @@ import { ToastProvider } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/overlays";
 
 export const metadata: Metadata = {
-  title: "Micromaint",
+  title: "Octopus",
   description: "Gestion de la maintenance",
 };
 

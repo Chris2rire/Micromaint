@@ -8,7 +8,7 @@ import { EmptyState, PageHeader } from "@/components/ui/display";
 import { FilterLink } from "@/components/filter-link";
 import { RequestTable } from "./request-table";
 
-export const metadata = { title: "Demandes d'intervention — Micromaint" };
+export const metadata = { title: "Demandes d'intervention — Octopus" };
 
 export default async function RequestsPage({ searchParams }: { searchParams: Promise<{ statut?: string; q?: string }> }) {
   const user = await requireUser();

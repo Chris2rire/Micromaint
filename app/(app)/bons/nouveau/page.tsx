@@ -4,7 +4,7 @@ import { techniciansFor } from "@/lib/data/workorders";
 import { Breadcrumb, PageHeader } from "@/components/ui/display";
 import { NewWorkOrderForm } from "../work-order-form";
 
-export const metadata = { title: "Nouveau bon de travail — Micromaint" };
+export const metadata = { title: "Nouveau bon de travail — Octopus" };
 
 export default async function NewWorkOrderPage({ searchParams }: { searchParams: Promise<{ equipement?: string }> }) {
   const user = await requirePermission("work_orders", "create");

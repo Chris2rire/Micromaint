@@ -1,16 +1,16 @@
-﻿# Lance Micromaint et le relance s'il s'arrête. Exécuté au démarrage du serveur par la tâche planifiée « Micromaint ».
+﻿# Lance Octopus et le relance s'il s'arrête. Exécuté au démarrage du serveur par la tâche planifiée « Octopus ».
 # Ne pas lancer à la main pendant que la tâche tourne (le port serait déjà occupé).
 
 $ErrorActionPreference = "Continue"
 . "$PSScriptRoot\common.ps1"
-Import-MicromaintConfig
+Import-OctopusConfig
 New-Item -ItemType Directory -Force -Path $LogDir | Out-Null
-$pidFile = Join-Path $LogDir "micromaint.pid"
+$pidFile = Join-Path $LogDir "octopus.pid"
 
 while ($true) {
     $stamp = Get-Date -Format "yyyy-MM-dd_HHmmss"
-    $out = Join-Path $LogDir "micromaint_$stamp.log"
-    $err = Join-Path $LogDir "micromaint_${stamp}_erreurs.log"
+    $out = Join-Path $LogDir "octopus_$stamp.log"
+    $err = Join-Path $LogDir "octopus_${stamp}_erreurs.log"
     try {
         $p = Start-Process -FilePath $env:NODE_EXE -ArgumentList "server.js" -WorkingDirectory $AppDir `
             -NoNewWindow -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
@@ -21,6 +21,6 @@ while ($true) {
     } catch {
         $code = "lancement impossible : $($_.Exception.Message)"
     }
-    Add-Content -Path (Join-Path $LogDir "redemarrages.log") -Value "$(Get-Date -Format s) Micromaint s'est arrêté (code $code). Relance dans 10 s."
+    Add-Content -Path (Join-Path $LogDir "redemarrages.log") -Value "$(Get-Date -Format s) Octopus s'est arrêté (code $code). Relance dans 10 s."
     Start-Sleep -Seconds 10
 }

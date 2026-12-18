@@ -1,6 +1,6 @@
-# Installer Micromaint sur le serveur PIE-MAINT
+# Installer Octopus sur le serveur PIE-MAINT
 
-Micromaint tourne entièrement sur le serveur PIE-MAINT. Les utilisateurs l'ouvrent dans leur navigateur à l'adresse **https://pie-maint**, depuis un PC ou une tablette du réseau de l'entreprise. Rien n'est envoyé sur Internet.
+Octopus tourne entièrement sur le serveur PIE-MAINT. Les utilisateurs l'ouvrent dans leur navigateur à l'adresse **https://pie-maint**, depuis un PC ou une tablette du réseau de l'entreprise. Rien n'est envoyé sur Internet.
 
 ## 1. Ce qu'il faut sur PIE-MAINT
 
@@ -15,13 +15,13 @@ Micromaint tourne entièrement sur le serveur PIE-MAINT. Les utilisateurs l'ouvr
 - **Sous Linux** : installer Docker Engine (`https://docs.docker.com/engine/install/`).
 - **Sous Windows** : installer Docker Desktop (avec WSL 2). Le régler pour qu'il démarre avec Windows.
 
-Le serveur doit pouvoir télécharger les images Docker **lors de l'installation et des mises à jour** (accès à Internet ou à un miroir interne). Ensuite, Micromaint fonctionne sans Internet.
+Le serveur doit pouvoir télécharger les images Docker **lors de l'installation et des mises à jour** (accès à Internet ou à un miroir interne). Ensuite, Octopus fonctionne sans Internet.
 
-## 2. Récupérer Micromaint
+## 2. Récupérer Octopus
 
 ```bash
-git clone https://github.com/Chris2rire/Micromaint.git
-cd Micromaint
+git clone https://github.com/Chris2rire/Octopus.git
+cd Octopus
 ```
 
 Sans Git, vous pouvez aussi télécharger l'archive ZIP depuis GitHub (bouton « Code » → « Download ZIP ») et la décompresser.
@@ -68,7 +68,7 @@ La ligne « Compte administrateur créé : admin » apparaît au tout premier d�
 Caddy crée son propre certificat HTTPS. Les navigateurs l'affichent comme « non reconnu » tant que son certificat racine n'est pas installé sur les postes. Trois solutions :
 
 - **Recommandé** : installer le certificat racine de Caddy sur les postes. Le service informatique peut le déployer par stratégie de groupe. Pour récupérer le fichier :
-  `docker compose -f docker/compose.yml cp caddy:/data/caddy/pki/authorities/local/root.crt ./micromaint-racine.crt`
+  `docker compose -f docker/compose.yml cp caddy:/data/caddy/pki/authorities/local/root.crt ./octopus-racine.crt`
 - Utiliser le certificat de l'entreprise : voir les commentaires dans `docker/Caddyfile`.
 - Accepter l'alerte une fois par poste (dépannage seulement).
 
@@ -78,20 +78,20 @@ Le poste doit pouvoir trouver PIE-MAINT par son nom. C'est généralement déjà
 
 ## 6. Sauvegardes
 
-- Une sauvegarde automatique a lieu **chaque nuit à 2 h** dans `BACKUP_DIR`. Elle contient la base (`micromaint_AAAA-MM-JJ_HHMM.dump`) et les fichiers joints. Elle est conservée 30 jours.
+- Une sauvegarde automatique a lieu **chaque nuit à 2 h** dans `BACKUP_DIR`. Elle contient la base (`octopus_AAAA-MM-JJ_HHMM.dump`) et les fichiers joints. Elle est conservée 30 jours.
 - Sauvegarde immédiate :
   `docker compose -f docker/compose.yml exec backup sh /backup.sh`
 - **Restaurer** une sauvegarde (cela remplace toutes les données actuelles) :
 
   ```bash
   docker compose -f docker/compose.yml stop app
-  docker compose -f docker/compose.yml exec -T db pg_restore -U micromaint -d micromaint --clean --if-exists < docker/backups/micromaint_AAAA-MM-JJ_HHMM.dump
+  docker compose -f docker/compose.yml exec -T db pg_restore -U octopus -d octopus --clean --if-exists < docker/backups/octopus_AAAA-MM-JJ_HHMM.dump
   docker compose -f docker/compose.yml start app
   ```
 
 Vérifiez de temps en temps qu'une restauration fonctionne, par exemple sur un autre PC.
 
-## 7. Mettre à jour Micromaint
+## 7. Mettre à jour Octopus
 
 ```bash
 git pull

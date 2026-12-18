@@ -1,6 +1,6 @@
-# Installer Micromaint sur PIE-MAINT (Windows, sans Docker)
+# Installer Octopus sur PIE-MAINT (Windows, sans Docker)
 
-Micromaint tourne directement sur Windows avec deux logiciels gratuits, **Node.js** et **PostgreSQL**. Il démarre tout seul avec le serveur, même sans session ouverte. Les utilisateurs l'ouvrent dans leur navigateur à l'adresse **http://pie-maint**.
+Octopus tourne directement sur Windows avec deux logiciels gratuits, **Node.js** et **PostgreSQL**. Il démarre tout seul avec le serveur, même sans session ouverte. Les utilisateurs l'ouvrent dans leur navigateur à l'adresse **http://pie-maint**.
 
 Durée : environ 30 minutes. Il faut un compte **administrateur** de PIE-MAINT et un **accès à Internet** pendant l'installation.
 
@@ -24,14 +24,14 @@ Durée : environ 30 minutes. Il faut un compte **administrateur** de PIE-MAINT e
 
 PostgreSQL est installé comme service Windows : il démarre tout seul avec le serveur.
 
-## Étape 3 — Copier Micromaint sur le serveur
+## Étape 3 — Copier Octopus sur le serveur
 
-1. Sur https://github.com/Chris2rire/Micromaint, cliquez sur **Code → Download ZIP**.
-2. Décompressez l'archive dans `C:\`, puis renommez le dossier `Micromaint-main` en **`C:\Micromaint`**.
+1. Sur https://github.com/Chris2rire/Octopus, cliquez sur **Code → Download ZIP**.
+2. Décompressez l'archive dans `C:\`, puis renommez le dossier `Octopus-main` en **`C:\Octopus`**.
 3. Débloquez les fichiers téléchargés. Ouvrez **PowerShell en tant qu'administrateur** (clic droit sur le menu Démarrer → « Terminal (administrateur) » ou « Windows PowerShell (administrateur) »), puis tapez :
 
    ```powershell
-   Get-ChildItem -Recurse C:\Micromaint | Unblock-File
+   Get-ChildItem -Recurse C:\Octopus | Unblock-File
    ```
 
 ## Étape 4 — Lancer l'installation
@@ -39,20 +39,20 @@ PostgreSQL est installé comme service Windows : il démarre tout seul avec le s
 Dans la même fenêtre PowerShell (administrateur) :
 
 ```powershell
-cd C:\Micromaint
+cd C:\Octopus
 powershell -ExecutionPolicy Bypass -File .\windows\install.ps1
 ```
 
 Le script va :
 1. vérifier Node.js et PostgreSQL ;
-2. vous demander le **mot de passe du compte `postgres`** (étape 2), puis créer la base `micromaint` et son compte avec un mot de passe aléatoire ;
-3. télécharger les composants et compiler Micromaint (quelques minutes) ;
-4. créer les tables et vous demander le **mot de passe du compte `admin`** de Micromaint ;
+2. vous demander le **mot de passe du compte `postgres`** (étape 2), puis créer la base `octopus` et son compte avec un mot de passe aléatoire ;
+3. télécharger les composants et compiler Octopus (quelques minutes) ;
+4. créer les tables et vous demander le **mot de passe du compte `admin`** d'Octopus ;
 5. créer deux tâches planifiées :
-   - « Micromaint », qui démarre l'application avec Windows et la relance si elle s'arrête ;
-   - « Micromaint - sauvegarde », qui sauvegarde la base chaque nuit à 2 h ;
+   - « Octopus », qui démarre l'application avec Windows et la relance si elle s'arrête ;
+   - « Octopus - sauvegarde », qui sauvegarde la base chaque nuit à 2 h ;
 6. ouvrir le port 80 dans le pare-feu Windows, pour le réseau de l'entreprise uniquement ;
-7. démarrer Micromaint et vérifier qu'il répond.
+7. démarrer Octopus et vérifier qu'il répond.
 
 À la fin, le script affiche l'adresse à donner aux utilisateurs.
 
@@ -64,7 +64,7 @@ powershell -ExecutionPolicy Bypass -File .\windows\install.ps1 -Port 8080
 
 L'adresse devient alors `http://pie-maint:8080`.
 
-**Sauvegardes ailleurs que sur le disque C: ?** Ajoutez par exemple `-BackupDir "D:\Sauvegardes\Micromaint"`. Pour sauvegarder sur un partage réseau (`\\NAS\Sauvegardes\Micromaint`), le service informatique doit donner le droit d'écriture sur ce partage au **compte ordinateur** `PIE-MAINT$`, car les sauvegardes tournent sous le compte SYSTEM.
+**Sauvegardes ailleurs que sur le disque C: ?** Ajoutez par exemple `-BackupDir "D:\Sauvegardes\Octopus"`. Pour sauvegarder sur un partage réseau (`\\NAS\Sauvegardes\Octopus`), le service informatique doit donner le droit d'écriture sur ce partage au **compte ordinateur** `PIE-MAINT$`, car les sauvegardes tournent sous le compte SYSTEM.
 
 ## Étape 5 — Première connexion et paramétrage
 
@@ -84,38 +84,38 @@ Si `http://pie-maint` ne répond pas depuis un poste, essayez avec l'adresse IP 
 
 | besoin | quoi faire |
 | --- | --- |
-| Voir si Micromaint tourne | Ouvrir `http://localhost/api/health` sur le serveur : la page doit afficher `{"ok":true}`. |
-| Redémarrer Micromaint | Planificateur de tâches → « Micromaint » → clic droit → Fin, puis Exécuter. Redémarrer le serveur fonctionne aussi. |
-| Lire les journaux | Dossier `C:\Micromaint\logs` : les fichiers les plus récents. |
-| Sauvegarder tout de suite | PowerShell (administrateur) : `powershell -ExecutionPolicy Bypass -File C:\Micromaint\windows\backup.ps1` |
-| Vérifier les sauvegardes | Fichier `C:\Micromaint\logs\sauvegardes.log` : une ligne « OK » par nuit. |
+| Voir si Octopus tourne | Ouvrir `http://localhost/api/health` sur le serveur : la page doit afficher `{"ok":true}`. |
+| Redémarrer Octopus | Planificateur de tâches → « Octopus » → clic droit → Fin, puis Exécuter. Redémarrer le serveur fonctionne aussi. |
+| Lire les journaux | Dossier `C:\Octopus\logs` : les fichiers les plus récents. |
+| Sauvegarder tout de suite | PowerShell (administrateur) : `powershell -ExecutionPolicy Bypass -File C:\Octopus\windows\backup.ps1` |
+| Vérifier les sauvegardes | Fichier `C:\Octopus\logs\sauvegardes.log` : une ligne « OK » par nuit. |
 
-## Mettre à jour Micromaint
+## Mettre à jour Octopus
 
-1. Téléchargez la nouvelle version (ZIP) et décompressez-la **par-dessus** `C:\Micromaint`, en remplaçant les fichiers. Le fichier `windows\micromaint.env` et le dossier `logs` sont conservés.
-2. Débloquez les fichiers : `Get-ChildItem -Recurse C:\Micromaint | Unblock-File`
+1. Téléchargez la nouvelle version (ZIP) et décompressez-la **par-dessus** `C:\Octopus`, en remplaçant les fichiers. Le fichier `windows\octopus.env` et le dossier `logs` sont conservés.
+2. Débloquez les fichiers : `Get-ChildItem -Recurse C:\Octopus | Unblock-File`
 3. Lancez :
 
    ```powershell
-   cd C:\Micromaint
+   cd C:\Octopus
    powershell -ExecutionPolicy Bypass -File .\windows\update.ps1
    ```
 
-Le script sauvegarde la base, arrête Micromaint, recompile, met la base à jour et relance l'application.
+Le script sauvegarde la base, arrête Octopus, recompile, met la base à jour et relance l'application.
 
 ## Restaurer une sauvegarde
 
 ⚠️ Toutes les données actuelles sont remplacées. Le script fait d'abord une sauvegarde de l'état actuel, par précaution.
 
 ```powershell
-cd C:\Micromaint
-powershell -ExecutionPolicy Bypass -File .\windows\restore.ps1 -File "C:\Micromaint-Sauvegardes\micromaint_2027-01-15_0200.dump"
+cd C:\Octopus
+powershell -ExecutionPolicy Bypass -File .\windows\restore.ps1 -File "C:\Octopus-Sauvegardes\octopus_2027-01-15_0200.dump"
 ```
 
 ## Sécurité : à savoir
 
-- Micromaint est servi en **HTTP** sur le réseau local. Les mots de passe circulent donc en clair entre les postes et le serveur. C'est acceptable sur un réseau d'entreprise fermé. Le HTTPS pourra être ajouté ensuite, avec le certificat de l'entreprise.
-- Le fichier `C:\Micromaint\windows\micromaint.env` contient le mot de passe de la base. Seuls les administrateurs et le compte SYSTEM peuvent le lire.
+- Octopus est servi en **HTTP** sur le réseau local. Les mots de passe circulent donc en clair entre les postes et le serveur. C'est acceptable sur un réseau d'entreprise fermé. Le HTTPS pourra être ajouté ensuite, avec le certificat de l'entreprise.
+- Le fichier `C:\Octopus\windows\octopus.env` contient le mot de passe de la base. Seuls les administrateurs et le compte SYSTEM peuvent le lire.
 - Le pare-feu n'ouvre le port qu'aux réseaux « Domaine » et « Privé », jamais au réseau « Public ».
 
 ## En cas de problème
@@ -127,4 +127,4 @@ powershell -ExecutionPolicy Bypass -File .\windows\restore.ps1 -File "C:\Microma
 | « Le port 80 est déjà utilisé » | IIS ou un autre site web tourne sur le serveur. | Relancer avec `-Port 8080`. |
 | Échec pendant « npm ci » | Pas d'accès à Internet, ou proxy d'entreprise. | Vérifier l'accès à `registry.npmjs.org` ; avec un proxy : `npm config set proxy http://proxy:port` puis `npm config set https-proxy http://proxy:port`. |
 | La page ne s'ouvre pas depuis les postes, mais `http://localhost` fonctionne sur le serveur | Pare-feu ou nom de serveur. | Essayer l'adresse IP ; vérifier que le réseau du serveur est en profil « Domaine » ou « Privé ». |
-| « Une erreur est survenue » dans Micromaint | Voir le journal. | Dernier fichier `*_erreurs.log` dans `C:\Micromaint\logs`. |
+| « Une erreur est survenue » dans Octopus | Voir le journal. | Dernier fichier `*_erreurs.log` dans `C:\Octopus\logs`. |

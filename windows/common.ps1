@@ -1,11 +1,11 @@
-﻿# Fonctions communes aux scripts d'installation Windows de Micromaint (PowerShell 5.1 ou plus récent).
+﻿# Fonctions communes aux scripts d'installation Windows d'Octopus (PowerShell 5.1 ou plus récent).
 
 $Root = Split-Path -Parent $PSScriptRoot
-$ConfigFile = Join-Path $PSScriptRoot "micromaint.env"
+$ConfigFile = Join-Path $PSScriptRoot "octopus.env"
 $AppDir = Join-Path $Root ".next\standalone"
 $LogDir = Join-Path $Root "logs"
-$TaskName = "Micromaint"
-$BackupTaskName = "Micromaint - sauvegarde"
+$TaskName = "Octopus"
+$BackupTaskName = "Octopus - sauvegarde"
 
 function Write-Step([string]$Text) { Write-Host ""; Write-Host "==> $Text" -ForegroundColor Cyan }
 function Write-Ok([string]$Text) { Write-Host "    OK : $Text" -ForegroundColor Green }
@@ -45,8 +45,8 @@ function Find-PgBin {
     return (Join-Path $best.FullName "bin")
 }
 
-# Lit windows\micromaint.env (CLE=valeur) et place les valeurs dans l'environnement du processus.
-function Import-MicromaintConfig {
+# Lit windows\octopus.env (CLE=valeur) et place les valeurs dans l'environnement du processus.
+function Import-OctopusConfig {
     if (-not (Test-Path $ConfigFile)) { throw "Fichier de configuration introuvable : $ConfigFile. Lancez d'abord install.ps1." }
     foreach ($line in Get-Content -Path $ConfigFile -Encoding UTF8) {
         $l = $line.Trim()
@@ -71,12 +71,12 @@ function Get-DbParts {
     return @{ User = $Matches[1]; Password = [uri]::UnescapeDataString($Matches[2]); Host = $Matches[3]; Port = $Matches[4]; Name = $Matches[5] }
 }
 
-# Arrête Micromaint : la tâche planifiée et le processus Node qu'elle a lancé (PID noté par run.ps1).
-function Stop-Micromaint {
+# Arrête Octopus : la tâche planifiée et le processus Node qu'elle a lancé (PID noté par run.ps1).
+function Stop-Octopus {
     if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) {
         Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
     }
-    $pidFile = Join-Path $LogDir "micromaint.pid"
+    $pidFile = Join-Path $LogDir "octopus.pid"
     if (Test-Path $pidFile) {
         $nodePid = [int](Get-Content $pidFile -ErrorAction SilentlyContinue | Select-Object -First 1)
         $proc = Get-Process -Id $nodePid -ErrorAction SilentlyContinue
@@ -86,7 +86,7 @@ function Stop-Micromaint {
     Start-Sleep -Seconds 2
 }
 
-function Start-Micromaint { Start-ScheduledTask -TaskName $TaskName }
+function Start-Octopus { Start-ScheduledTask -TaskName $TaskName }
 
 # Attend que /api/health réponde (base de données jointe).
 function Wait-Healthy([int]$Port, [int]$Seconds = 90) {
@@ -101,9 +101,9 @@ function Wait-Healthy([int]$Port, [int]$Seconds = 90) {
 }
 
 # Compilation : dépendances, build Next.js en mode autonome, copie des fichiers statiques.
-function Build-Micromaint {
+function Build-Octopus {
     Push-Location $Root
-    # NODE_ENV=production (lu dans micromaint.env) ferait ignorer à npm les outils de compilation
+    # NODE_ENV=production (lu dans octopus.env) ferait ignorer à npm les outils de compilation
     # (Tailwind, TypeScript…) : on le retire le temps de l'installation et de la compilation.
     $savedNodeEnv = $env:NODE_ENV
     Remove-Item env:NODE_ENV -ErrorAction SilentlyContinue
@@ -120,7 +120,7 @@ function Build-Micromaint {
         Write-Ok "Dépendances installées"
         # Sous Windows, Turbopack (compilateur par défaut de Next.js 16) ne trouve pas toujours les modules PostCSS :
         # on compile avec webpack, plus lent mais fiable.
-        Invoke-Checked "npm.cmd" @("run", "build:webpack") "compilation de Micromaint (npm run build:webpack)"
+        Invoke-Checked "npm.cmd" @("run", "build:webpack") "compilation d'Octopus (npm run build:webpack)"
         $staticDest = Join-Path $AppDir ".next\static"
         if (Test-Path $staticDest) { Remove-Item -Recurse -Force $staticDest }
         Copy-Item -Recurse -Force (Join-Path $Root ".next\static") $staticDest

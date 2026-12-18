@@ -71,7 +71,7 @@ export default function DesignPage() {
         <div className="flex flex-col gap-3">
           <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Système de design" }]} />
           <PageHeader
-            title="Système de design Micromaint"
+            title="Système de design Octopus"
             description="Chaque composant dans ses états. Les couleurs sont des rôles ; la couleur d'accent est provisoire jusqu'à l'étape de marque."
             actions={<Button variant="secondary"><Download /> Exporter les jetons</Button>}
           />

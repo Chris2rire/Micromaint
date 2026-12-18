@@ -9,7 +9,7 @@ import { Badge, PriorityIndicator, StatusBadge } from "@/components/ui/badge";
 import { fmtDateTime, fmtMinutes, fmtMoney, toLocalInput, woTypeLabel } from "@/lib/format";
 import { EditWorkOrder, LaborPanel, ReportPanel, StatusActions } from "./wo-panels";
 
-export const metadata = { title: "Bon de travail — Micromaint" };
+export const metadata = { title: "Bon de travail — Octopus" };
 
 const typeTone = { corrective: "accent", preventive: "info", regulatory: "warning", improvement: "neutral" } as const;
 const auditLabels: Record<string, string> = {

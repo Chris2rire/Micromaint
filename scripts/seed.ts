@@ -1,10 +1,10 @@
 // Données de démonstration (à ne pas lancer sur la base de production).
 // Usage : npm run db:seed   — vide les tables métier puis les remplit.
-// Tous les comptes de démo ont le mot de passe « micromaint ».
+// Tous les comptes de démo ont le mot de passe « octopus ».
 import postgres from "postgres";
 import { hash } from "@node-rs/argon2";
 
-const sql = postgres(process.env.DATABASE_URL ?? "postgres://micromaint:micromaint@localhost:5432/micromaint", {
+const sql = postgres(process.env.DATABASE_URL ?? "postgres://octopus:octopus@localhost:5432/octopus", {
   max: 1,
   onnotice: () => {},
 });
@@ -20,7 +20,7 @@ async function main() {
   if (process.env.NODE_ENV === "production" && !process.env.ALLOW_SEED) {
     throw new Error("Refus : seed en production. Définir ALLOW_SEED=1 pour forcer.");
   }
-  const pw = await hash("micromaint");
+  const pw = await hash("octopus");
 
   await sql.begin(async (tx) => {
     await tx.unsafe(`
@@ -190,7 +190,7 @@ async function main() {
           ${comment ?? null}, ${comment ? uid.cmartin : null}, ${comment ? daysAgo(0, 7) : null}, ${daysAgo(urg % 3, 6 + urg)})`;
     }
   });
-  console.log("Données de démonstration chargées. Comptes : admin, cmartin, kbenali, jroux, lfaure, pdurand — mot de passe « micromaint ».");
+  console.log("Données de démonstration chargées. Comptes : admin, cmartin, kbenali, jroux, lfaure, pdurand — mot de passe « octopus ».");
   await sql.end();
 }
 

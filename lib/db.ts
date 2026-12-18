@@ -5,7 +5,7 @@ const g = globalThis as unknown as { __mmSql?: postgres.Sql };
 
 export const sql =
   g.__mmSql ??
-  postgres(process.env.DATABASE_URL ?? "postgres://micromaint:micromaint@localhost:5432/micromaint", {
+  postgres(process.env.DATABASE_URL ?? "postgres://octopus:octopus@localhost:5432/octopus", {
     max: 10,
     idle_timeout: 30,
     transform: postgres.camel, // colonnes snake_case → propriétés camelCase

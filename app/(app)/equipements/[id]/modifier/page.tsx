@@ -4,7 +4,7 @@ import { equipmentFormRefs, getEquipment } from "@/lib/data/equipment";
 import { Breadcrumb, PageHeader } from "@/components/ui/display";
 import { EquipmentForm } from "../../equipment-form";
 
-export const metadata = { title: "Modifier l'équipement — Micromaint" };
+export const metadata = { title: "Modifier l'équipement — Octopus" };
 
 export default async function EditEquipmentPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requirePermission("equipment", "update");

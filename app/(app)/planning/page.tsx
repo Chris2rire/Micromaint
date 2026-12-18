@@ -1,7 +1,7 @@
 import { StubPage } from "@/components/stub-page";
 import { requirePermission } from "@/lib/auth";
 
-export const metadata = { title: "Planning — Micromaint" };
+export const metadata = { title: "Planning — Octopus" };
 
 export default async function Page() {
   await requirePermission("planning", "read");

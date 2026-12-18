@@ -3,7 +3,7 @@ import { requestFormRefs } from "@/lib/data/requests";
 import { Breadcrumb, PageHeader } from "@/components/ui/display";
 import { RequestForm } from "./request-form";
 
-export const metadata = { title: "Nouvelle demande — Micromaint" };
+export const metadata = { title: "Nouvelle demande — Octopus" };
 
 export default async function NewRequestPage({ searchParams }: { searchParams: Promise<{ equipement?: string }> }) {
   const user = await requirePermission("work_requests", "create");

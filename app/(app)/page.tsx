@@ -10,7 +10,7 @@ import { PriorityIndicator, StatusBadge } from "@/components/ui/badge";
 import { fmtDate, fmtMinutes, fmtRelative } from "@/lib/format";
 import { cn } from "@/lib/cn";
 
-export const metadata = { title: "Accueil — Micromaint" };
+export const metadata = { title: "Accueil — Octopus" };
 
 function greeting(name: string) {
   const h = Number(new Intl.DateTimeFormat("fr-FR", { hour: "numeric", hourCycle: "h23", timeZone: process.env.NEXT_PUBLIC_TZ ?? "Europe/Paris" }).format(new Date()));

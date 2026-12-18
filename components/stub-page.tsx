@@ -8,7 +8,7 @@ export function StubPage({ id, title, description }: { id: string; title: string
       <PageHeader title={title} description={description} />
       <Card>
         <EmptyState icon={<Construction />} title="Écran en cours de construction">
-          Cet écran ({id}) fait partie de la suite du plan de construction de Micromaint.
+          Cet écran ({id}) fait partie de la suite du plan de construction d&apos;Octopus.
         </EmptyState>
       </Card>
     </div>

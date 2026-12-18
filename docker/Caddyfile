@@ -1,4 +1,4 @@
-# Sert Micromaint en HTTPS sur le réseau local, à l'adresse https://pie-maint
+# Sert Octopus en HTTPS sur le réseau local, à l'adresse https://pie-maint
 # « tls internal » : Caddy crée sa propre autorité de certification.
 # Pour éviter l'alerte du navigateur, installez son certificat racine sur les postes
 # (voir docs/INSTALLATION.md), ou remplacez par le certificat de l'entreprise :

@@ -7,7 +7,7 @@ import { EmptyState, PageHeader } from "@/components/ui/display";
 import { FilterLink } from "@/components/filter-link";
 import { WorkOrderList } from "./work-order-list";
 
-export const metadata = { title: "Bons de travail — Micromaint" };
+export const metadata = { title: "Bons de travail — Octopus" };
 
 const views = ["open", "mine", "late", "closed", "all"] as const;
 

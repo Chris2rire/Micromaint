@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/ui/display";
 import { Tabs } from "@/components/ui/overlays";
 import { FamiliesPanel, SitesPanel, UsersPanel } from "./admin-panels";
 
-export const metadata = { title: "Paramétrage — Micromaint" };
+export const metadata = { title: "Paramétrage — Octopus" };
 
 export default async function SettingsPage({ searchParams }: { searchParams: Promise<{ onglet?: string }> }) {
   await requirePermission("admin", "read");

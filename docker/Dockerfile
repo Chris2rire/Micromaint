@@ -1,4 +1,4 @@
-# Image de Micromaint pour le serveur PIE-MAINT (ou tout serveur Linux / Windows avec Docker).
+# Image d'Octopus pour le serveur PIE-MAINT (ou tout serveur Linux / Windows avec Docker).
 # Construction : docker compose -f docker/compose.yml build
 
 FROM node:22-bookworm-slim AS deps
@@ -21,16 +21,16 @@ RUN npm init -y >/dev/null && npm install --omit=dev --no-audit --no-fund postgr
 FROM node:22-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000 HOSTNAME=0.0.0.0
-RUN groupadd -r micromaint && useradd -r -g micromaint micromaint
-COPY --from=build --chown=micromaint:micromaint /app/.next/standalone ./
-COPY --from=build --chown=micromaint:micromaint /app/.next/static ./.next/static
-COPY --from=build --chown=micromaint:micromaint /app/public ./public
-COPY --chown=micromaint:micromaint db/migrations ./db/migrations
+RUN groupadd -r octopus && useradd -r -g octopus octopus
+COPY --from=build --chown=octopus:octopus /app/.next/standalone ./
+COPY --from=build --chown=octopus:octopus /app/.next/static ./.next/static
+COPY --from=build --chown=octopus:octopus /app/public ./public
+COPY --chown=octopus:octopus db/migrations ./db/migrations
 COPY --from=tools /tools/node_modules ./tools/node_modules
-COPY --chown=micromaint:micromaint scripts/migrate.mjs scripts/create-admin.mjs ./tools/
+COPY --chown=octopus:octopus scripts/migrate.mjs scripts/create-admin.mjs ./tools/
 COPY docker/entrypoint.sh /entrypoint.sh
-RUN chmod +x /entrypoint.sh && mkdir -p /data/files && chown micromaint:micromaint /data/files
-USER micromaint
+RUN chmod +x /entrypoint.sh && mkdir -p /data/files && chown octopus:octopus /data/files
+USER octopus
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD node -e "fetch('http://127.0.0.1:3000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
 ENTRYPOINT ["/entrypoint.sh"]

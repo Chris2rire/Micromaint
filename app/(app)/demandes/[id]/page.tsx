@@ -9,7 +9,7 @@ import { PriorityIndicator, StatusBadge } from "@/components/ui/badge";
 import { fmtDateTime } from "@/lib/format";
 import { ReviewPanel, AnswerPanel } from "./review-panel";
 
-export const metadata = { title: "Demande d'intervention — Micromaint" };
+export const metadata = { title: "Demande d'intervention — Octopus" };
 
 const actionLabels: Record<string, string> = {
   create: "Demande créée",

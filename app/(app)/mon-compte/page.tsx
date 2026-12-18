@@ -2,7 +2,7 @@ import { requireUser } from "@/lib/auth";
 import { Card, DescriptionList, PageHeader } from "@/components/ui/display";
 import { PasswordForm } from "./password-form";
 
-export const metadata = { title: "Mon compte — Micromaint" };
+export const metadata = { title: "Mon compte — Octopus" };
 
 export default async function AccountPage() {
   const user = await requireUser();

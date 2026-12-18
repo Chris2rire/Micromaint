@@ -1,4 +1,4 @@
-# Micromaint
+# Octopus
 
 Logiciel de gestion de la maintenance (GMAO) installé sur un serveur de l'entreprise et utilisé depuis un navigateur.
 
@@ -17,7 +17,7 @@ Prérequis : Node.js 22 et PostgreSQL 16.
 npm install
 cp .env.example .env.local      # puis adapter DATABASE_URL
 npm run db:migrate              # crée les tables
-npm run db:seed                 # données de démonstration (mot de passe « micromaint » pour tous les comptes)
+npm run db:seed                 # données de démonstration (mot de passe « octopus » pour tous les comptes)
 npm run dev                     # http://localhost:3000 — vitrine du design sur /design
 ```
 

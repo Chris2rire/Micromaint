@@ -1,21 +1,21 @@
-# Micromaint sur le serveur PIE-MAINT
+# Octopus sur le serveur PIE-MAINT
 # Démarrer :           docker compose -f docker/compose.yml --env-file docker/.env up -d --build
 # Voir les journaux :  docker compose -f docker/compose.yml logs -f app
-name: micromaint
+name: octopus
 
 services:
   db:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_DB: micromaint
-      POSTGRES_USER: micromaint
+      POSTGRES_DB: octopus
+      POSTGRES_USER: octopus
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Définir POSTGRES_PASSWORD dans docker/.env}
       TZ: Europe/Paris
     volumes:
       - db-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U micromaint -d micromaint"]
+      test: ["CMD-SHELL", "pg_isready -U octopus -d octopus"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -29,11 +29,11 @@ services:
       db:
         condition: service_healthy
     environment:
-      DATABASE_URL: postgres://micromaint:${POSTGRES_PASSWORD}@db:5432/micromaint
+      DATABASE_URL: postgres://octopus:${POSTGRES_PASSWORD}@db:5432/octopus
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       NEXT_PUBLIC_TZ: Europe/Paris
       TZ: Europe/Paris
-      # Mettre à false seulement si Micromaint est servi en HTTP simple (sans Caddy/HTTPS).
+      # Mettre à false seulement si Octopus est servi en HTTP simple (sans Caddy/HTTPS).
       SESSION_SECURE: ${SESSION_SECURE:-true}
     volumes:
       - files:/data/files
@@ -64,9 +64,9 @@ services:
         condition: service_healthy
     environment:
       PGHOST: db
-      PGUSER: micromaint
+      PGUSER: octopus
       PGPASSWORD: ${POSTGRES_PASSWORD}
-      PGDATABASE: micromaint
+      PGDATABASE: octopus
       TZ: Europe/Paris
       KEEP_DAYS: ${BACKUP_KEEP_DAYS:-30}
     volumes:

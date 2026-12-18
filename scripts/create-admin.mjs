@@ -4,7 +4,7 @@ import { randomBytes } from "node:crypto";
 import postgres from "postgres";
 import { hash } from "@node-rs/argon2";
 
-const sql = postgres(process.env.DATABASE_URL ?? "postgres://micromaint:micromaint@localhost:5432/micromaint", { max: 1, onnotice: () => {} });
+const sql = postgres(process.env.DATABASE_URL ?? "postgres://octopus:octopus@localhost:5432/octopus", { max: 1, onnotice: () => {} });
 try {
   const [{ n }] = await sql`select count(*)::int as n from users`;
   if (n > 0) {

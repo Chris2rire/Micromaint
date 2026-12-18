@@ -5,7 +5,7 @@ import { searchAll } from "@/lib/data/dashboard";
 import { Card, EmptyState, PageHeader } from "@/components/ui/display";
 import { StatusBadge } from "@/components/ui/badge";
 
-export const metadata = { title: "Recherche — Micromaint" };
+export const metadata = { title: "Recherche — Octopus" };
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const user = await requireUser();

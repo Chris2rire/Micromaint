@@ -11,7 +11,7 @@ import { criticalityLabel, equipmentStatusLabel, fmtDate, fmtDateTime, fmtMinute
 import { cn } from "@/lib/cn";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
-  return { title: `Équipement — Micromaint`, other: { id: (await params).id } };
+  return { title: `Équipement — Octopus`, other: { id: (await params).id } };
 }
 
 const statusTone = { active: "success", stopped: "danger", scrapped: "neutral" } as const;

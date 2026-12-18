@@ -1,4 +1,4 @@
-# Journal de construction — Micromaint
+# Journal de construction — Octopus
 
 Écrans vérifiés par le test de bout en bout `tests/e2e/parcours.mjs` (Playwright) : à 1440 px, 820 px (tablette) et 390 px (téléphone), sans erreur dans la console et sans débordement horizontal. Captures dans `replica/clone-screens/`.
 

@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import postgres from "postgres";
 
-const url = process.env.DATABASE_URL ?? "postgres://micromaint:micromaint@localhost:5432/micromaint";
+const url = process.env.DATABASE_URL ?? "postgres://octopus:octopus@localhost:5432/octopus";
 const dir = process.env.MIGRATIONS_DIR ?? join(process.cwd(), "db", "migrations");
 
 // Le serveur de base de données peut démarrer après l'application : on réessaie pendant 60 s.

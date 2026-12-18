@@ -1,4 +1,4 @@
-# Architecture : Micromaint (reconstruction des fonctions principales de DIMO Maint)
+# Architecture : Octopus (reconstruction des fonctions principales de DIMO Maint)
 
 Source : `replica/recon.md` (30 écrans S01–S30, 11 parcours F01–F11) et
 `replica/features.csv` (78 lignes).
@@ -37,7 +37,7 @@ sera documentée, mais Docker reste la voie recommandée.
 ### Organisation du code
 
 ```
-micromaint/
+octopus/
   app/                      pages (App Router) et routes API /api/*
     (auth)/login            S01
     (app)/                  écrans connectés S02–S30
@@ -309,4 +309,4 @@ viendront quand `/replica-entrepreneur` aura tourné.
 
 `/replica-design` : couleurs, typographie, espacements et composants (avec leurs
 états), écrits sous forme de jetons pour Tailwind, avec une identité propre à
-Micromaint.
+Octopus.

@@ -1,6 +1,6 @@
-# Composants de Micromaint
+# Composants d'Octopus
 
-Ce fichier décrit le système de design de Micromaint : rôles, échelles et
+Ce fichier décrit le système de design d'Octopus : rôles, échelles et
 comportements. Il ne reprend ni la marque, ni les écrans, ni les icônes, ni les
 textes de DIMO Maint. Aucune capture de l'original n'a été mesurée (voir
 `recon.md`). Les composants viennent de la liste de la recon et des conventions
@@ -10,7 +10,7 @@ habituelles d'une GMAO : tableaux denses, statuts colorés, fiches à onglets.
 - **Icônes** : [Lucide](https://lucide.dev) (licence ISC), en 16 px dans le texte et 20 px dans la navigation, avec un trait de 1,75.
 - **Police** : Inter (licence OFL), auto-hébergée avec `next/font` : aucun appel à Internet. Chiffres tabulaires dans les tableaux.
 - **Base accessible** : primitives Radix (Dialog, Tabs, Select, Dropdown, Tooltip, Toast, Checkbox), stylées dans `components/ui/`.
-- **Langue** : tous les libellés sont écrits pour Micromaint, en français.
+- **Langue** : tous les libellés sont écrits pour Octopus, en français.
 - **Vitrine** : la page `/design` montre chaque composant dans tous ses états. C'est la vérification du système avant de construire les écrans.
 
 Conventions communes à tous les composants :
@@ -302,7 +302,7 @@ QrLabel (impression)
 
 ## Ce qui reste à faire par `/replica-brand`
 
-- remplacer la valeur provisoire d'`accent` (et `accent-hover`, `accent-soft`, `focus-ring`) par la couleur de Micromaint, puis relancer `contrast.py` ;
+- remplacer la valeur provisoire d'`accent` (et `accent-hover`, `accent-soft`, `focus-ring`) par la couleur d'Octopus, puis relancer `contrast.py` ;
 - créer un logo original et une icône d'application ;
 - éventuellement changer la police (une autre police libre : IBM Plex Sans, Manrope…).
 

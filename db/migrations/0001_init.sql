@@ -1,4 +1,4 @@
--- Micromaint : schéma PostgreSQL 16 (première migration)
+-- Octopus : schéma PostgreSQL 16 (première migration)
 -- Une seule entreprise par installation (serveur local). Le cloisonnement se fait par site.
 -- Contrôle d'accès : vérification dans la couche de données (une fonction d'autorisation
 -- par requête : profil + sites autorisés). Pas de RLS (pas de Supabase).
