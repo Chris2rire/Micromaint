@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ClipboardList, Plus, Search } from "lucide-react";
+import { ClipboardList, History, Plus, Search } from "lucide-react";
 import { can, requirePermission } from "@/lib/auth";
 import { listWorkOrders, type WoFilter } from "@/lib/data/workorders";
 import { Button } from "@/components/ui/button";
@@ -26,9 +26,14 @@ export default async function WorkOrdersPage({ searchParams }: { searchParams: P
         description="Interventions à préparer, en cours et terminées."
         actions={
           can(user, "work_orders", "create") && (
-            <Button asChild>
-              <Link href="/bons/nouveau"><Plus /> Nouveau bon de travail</Link>
-            </Button>
+            <>
+              <Button asChild variant="secondary">
+                <Link href="/import?type=historique"><History /> Importer l&apos;historique</Link>
+              </Button>
+              <Button asChild>
+                <Link href="/bons/nouveau"><Plus /> Nouveau bon de travail</Link>
+              </Button>
+            </>
           )
         }
       />

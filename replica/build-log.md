@@ -19,6 +19,7 @@
 | S28 Paramétrage | 2026-12-17 | partiel | matrice des profils, listes de référence (types, priorités), magasins, diagnostic | Ajouté plus tôt que prévu : sans lui, une installation neuve sur PIE-MAINT ne permettait pas de créer les comptes. |
 | S29 Recherche | 2026-12-17 | partiel | palette Ctrl+K | — |
 | Mon compte | 2026-12-17 | fait | — | Changement de mot de passe. |
+| Import | 2026-12-18 | fait | import des pièces et des plans préventifs (avec ces écrans) | Équipements et historique des BT depuis Excel ou CSV : modèle téléchargeable, vérification « à blanc » (tout est calculé dans une transaction puis annulé), erreurs ligne par ligne, réimport sans doublon grâce à l'ancien n°. Les dates Excel arrivent en UTC : converties à l'heure de l'usine. |
 | Installation | 2026-12-17 | partiel | test réel de l'image Docker | Dockerfile, compose, Caddy (HTTPS), sauvegarde et guide sont écrits. Le mode autonome a été testé hors Docker (migrations, premier admin, démarrage, santé). L'image n'a pas pu être construite ici (Docker Hub inaccessible depuis l'environnement de travail). |
 
 ## Fonctions « must »

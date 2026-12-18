@@ -32,8 +32,10 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
         actions={
           canCreate && (
             <>
-              <Button variant="secondary" disabled title="Disponible dans une prochaine version">
-                <FileSpreadsheet /> Importer
+              <Button asChild variant="secondary">
+                <Link href="/import?type=equipements">
+                  <FileSpreadsheet /> Importer
+                </Link>
               </Button>
               <Button asChild>
                 <Link href="/equipements/nouveau">
@@ -92,7 +94,7 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
               </EmptyState>
             ) : (
               <EmptyState icon={<Plus />} title="Aucun équipement pour l'instant" action={canCreate && <Button asChild><Link href="/equipements/nouveau"><Plus /> Créer un équipement</Link></Button>}>
-                Ajoutez vos machines une par une ; l&apos;import depuis un fichier Excel arrive bientôt.
+                Ajoutez vos machines une par une, ou importez-les depuis un fichier Excel.
               </EmptyState>
             )
           }
@@ -100,8 +102,8 @@ export default async function EquipmentPage({ searchParams }: { searchParams: Pr
       ) : (
         <Card>
           {tree.every((s) => !s.children?.length) ? (
-            <EmptyState icon={<Plus />} title="Aucun équipement pour l'instant" action={canCreate && <Button asChild><Link href="/equipements/nouveau"><Plus /> Créer un équipement</Link></Button>}>
-              Commencez par créer vos équipements ; ils se rangeront ici par site et par emplacement.
+            <EmptyState icon={<Plus />} title="Aucun équipement pour l'instant" action={canCreate && <><Button asChild variant="secondary"><Link href="/import?type=equipements"><FileSpreadsheet /> Importer un fichier Excel</Link></Button><Button asChild><Link href="/equipements/nouveau"><Plus /> Créer un équipement</Link></Button></>}>
+              Créez vos équipements un par un ou importez votre liste existante ; ils se rangeront ici par site et par emplacement.
             </EmptyState>
           ) : (
             <Tree label="Arborescence du patrimoine" nodes={tree} defaultExpanded={tree.flatMap((s) => [s.id, ...(s.children ?? []).map((c) => c.id)])} />

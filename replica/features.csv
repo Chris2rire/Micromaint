@@ -16,7 +16,8 @@ Documents et photos joints,patrimoine,must,yes,no,S04 ; amélioration : glisser-
 Étiquettes QR code des équipements,patrimoine,should,yes,no,S30
 Suivi de l'amortissement,patrimoine,could,yes,no,S04
 Champs personnalisés,patrimoine,could,yes,no,
-Import des équipements depuis Excel/CSV,patrimoine,must,unknown,no,indispensable pour démarrer avec un parc existant
+Import des équipements depuis Excel/CSV,patrimoine,must,unknown,yes,"écran Importer : modèle Excel, vérification à blanc ligne par ligne, mise à jour des existants, création des emplacements et familles"
+Import de l'historique des bons de travail (Excel/CSV),patrimoine,should,unknown,yes,"BT clôturés avec temps, coûts et intervenants ; ancien n° conservé, pas de doublon au réimport"
 Formulaire de demande d'intervention (équipement symptôme urgence photo),demandes,must,yes,partial,S07 | S07 sans photo (pièces jointes à venir)
 Portail demandeur sans licence (créer et suivre ses DI),demandes,must,yes,partial,S08 ; équivalent OM DI Web | profil Demandeur : Mes demandes + nouvelle demande ; pas de portail séparé
 Validation des DI : accepter refuser demander un complément,demandes,must,yes,yes,S09 | S09 accepter / refuser (motif obligatoire) / demander une précision + réponse du demandeur

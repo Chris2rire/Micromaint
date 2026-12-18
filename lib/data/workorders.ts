@@ -49,7 +49,7 @@ export type WorkOrderDetail = WorkOrderRow & {
   siteId: string; siteName: string; description: string | null; report: string | null; assignedTechnicianId: string | null;
   startedAt: Date | null; finishedAt: Date | null; closedBy: string | null; downtimeMinutes: number | null;
   laborCostCents: number; partsCostCents: number; subcontractCostCents: number; equipmentStatus: string | null;
-  createdAt: Date; updatedAt: Date; createdBy: string | null; requestId: string | null; requestNumber: string | null;
+  createdAt: Date; updatedAt: Date; createdBy: string | null; requestId: string | null; requestNumber: string | null; externalRef: string | null;
   labor: LaborLine[];
 };
 

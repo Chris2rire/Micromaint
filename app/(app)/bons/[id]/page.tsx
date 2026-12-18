@@ -129,6 +129,7 @@ export default async function WorkOrderPage({ params, searchParams }: { params: 
                 { label: "Durée prévue", value: w.plannedMinutes ? fmtMinutes(w.plannedMinutes) : null },
                 { label: "Commencé le", value: w.startedAt ? fmtDateTime(w.startedAt) : null },
                 { label: "Terminé le", value: w.finishedAt ? fmtDateTime(w.finishedAt) : null },
+                ...(w.externalRef ? [{ label: "Ancien n° (import)", value: <span className="font-mono">{w.externalRef}</span> }] : []),
                 { label: "Demande d'origine", value: w.requestId ? <Link className="font-mono text-accent hover:underline" href={`/demandes/${w.requestId}`}>{w.requestNumber}</Link> : null },
                 { label: "Créé par", value: w.createdBy ? `${w.createdBy}, le ${fmtDateTime(w.createdAt)}` : fmtDateTime(w.createdAt) },
               ]}
