@@ -85,7 +85,9 @@ Si `http://pie-maint` ne répond pas depuis un poste, essayez avec l'adresse IP 
 | besoin | quoi faire |
 | --- | --- |
 | Voir si Octopus tourne | Ouvrir `http://localhost/api/health` sur le serveur : la page doit afficher `{"ok":true}`. |
-| Redémarrer Octopus | Planificateur de tâches → « Octopus » → clic droit → Fin, puis Exécuter. Redémarrer le serveur fonctionne aussi. |
+| Arrêter Octopus | PowerShell (administrateur) : `powershell -ExecutionPolicy Bypass -File C:\Octopus\windows\stop.ps1`. Ajoutez `-Disable` pour qu'il ne redémarre plus avec Windows. |
+| Démarrer Octopus | `powershell -ExecutionPolicy Bypass -File C:\Octopus\windows\start.ps1` |
+| Redémarrer Octopus | `stop.ps1` puis `start.ps1`, ou redémarrer le serveur. |
 | Lire les journaux | Dossier `C:\Octopus\logs` : les fichiers les plus récents. |
 | Sauvegarder tout de suite | PowerShell (administrateur) : `powershell -ExecutionPolicy Bypass -File C:\Octopus\windows\backup.ps1` |
 | Vérifier les sauvegardes | Fichier `C:\Octopus\logs\sauvegardes.log` : une ligne « OK » par nuit. |
