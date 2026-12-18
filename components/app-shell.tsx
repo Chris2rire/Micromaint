@@ -1,5 +1,6 @@
 "use client";
 
+import { OctopusLogo } from "@/components/logo";
 import * as React from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -29,9 +30,7 @@ function Sidebar({ nav, collapsed, onToggle, onNavigate }: { nav: NavEntry[]; co
   return (
     <div className={cn("flex h-full flex-col bg-sidebar text-sidebar-text", collapsed ? "w-16" : "w-60")}>
       <div className="flex h-14 items-center gap-2 border-b border-white/10 px-4">
-        <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-sm bg-sidebar-active text-sm font-bold">
-          O
-        </span>
+        <OctopusLogo tone="inverse" className="size-8" title={collapsed ? "Octopus" : undefined} />
         {!collapsed && <span className="text-md font-semibold tracking-tight">Octopus</span>}
       </div>
       <nav aria-label="Navigation principale" className="flex-1 overflow-y-auto px-2 py-3">

@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { getUser } from "@/lib/auth";
 import { LoginForm } from "./login-form";
+import { OctopusLogo } from "@/components/logo";
 
 export const metadata = { title: "Connexion — Octopus" };
 
@@ -10,10 +11,8 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
   return (
     <main className="flex min-h-screen items-center justify-center bg-surface p-4">
       <div className="w-full max-w-sm">
-        <div className="mb-6 flex items-center gap-2">
-          <span aria-hidden className="flex size-9 items-center justify-center rounded-md bg-sidebar text-md font-bold text-sidebar-text">
-            O
-          </span>
+        <div className="mb-6 flex items-center gap-2.5">
+          <OctopusLogo className="size-11" />
           <span className="text-xl font-[650]">Octopus</span>
         </div>
         <div className="rounded-lg border border-border bg-bg p-6 shadow-card">
