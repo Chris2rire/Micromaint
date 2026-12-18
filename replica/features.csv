@@ -34,9 +34,9 @@ Sous-traitance sur le BT,bons de travail,should,yes,no,
 Clôture avec champs obligatoires et calcul du coût,bons de travail,must,yes,yes,"compte rendu obligatoire, au moins un temps, coûts figés, remise en service de l'équipement"
 Impression PDF du BT,bons de travail,must,yes,no,S30
 Signature électronique à la clôture,bons de travail,could,yes,no,vu dans DIMO Maint FM
-Planning visuel par intervenant et par jour,planning,must,yes,no,S12
-Glisser-déposer des BT dans le planning,planning,should,yes,no,S12
-Calcul de la charge et alerte de surcharge,planning,should,yes,no,S12
+Planning visuel par intervenant et par jour,planning,must,yes,yes,S12
+Glisser-déposer des BT dans le planning,planning,should,yes,yes,S12 ; glisser-déposer + bouton Planifier au clavier
+Calcul de la charge et alerte de surcharge,planning,should,yes,yes,"S12 ; charge par jour et par semaine, alerte à l'affectation"
 Contrôle des habilitations lors de l'affectation,planning,could,yes,no,
 Plans préventifs calendaires,préventif,must,yes,no,S14
 Plans préventifs sur compteur,préventif,must,yes,no,S14 S16

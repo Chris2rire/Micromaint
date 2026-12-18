@@ -163,6 +163,11 @@ async function main() {
       ["VNT-031", "corrective", "Remplacement courroie du ventilateur", 2, "waiting_parts", "kbenali", 1, 120],
       ["CMP-002", "preventive", "Essai de démarrage du compresseur de secours", 3, "planned", null, -2, 30],
       ["PRT-Q1", "corrective", "Porte du quai 1 bloquée à mi-hauteur", 2, "draft", null, 0, 60],
+      ["MLX-002", "preventive", "Contrôle de l'usure des pales du malaxeur", 3, "planned", "kbenali", 0, 360],
+      ["ENS-101", "corrective", "Réglage du capteur de présence sac", 3, "draft", null, 1, 45],
+      ["FIL-101", "corrective", "Remplacement du rouleau de pré-étirage", 2, "draft", null, 2, 90],
+      ["PMP-013", "preventive", "Étalonnage de la pompe doseuse", 3, "draft", null, 5, 60],
+      ["TGBT-01", "improvement", "Repérage et étiquetage des départs du TGBT", 4, "draft", null, 12, 240],
     ];
     for (const [code, type, title, prio, status, who, inDays, mins] of open) {
       const due = daysAgo(-inDays, 16);
@@ -172,6 +177,15 @@ async function main() {
         values (${site.id}, ${eq[code]}, ${type}, ${title}, ${prio}, ${status}, ${due},
           ${status === "draft" ? null : daysAgo(-inDays, 8)}, ${mins}, ${who ? tech[who] : null},
           ${status === "in_progress" ? daysAgo(0, 7) : null}, ${uid.cmartin})`;
+    }
+
+    // Absences (pour le planning)
+    const day = (n: number) => daysAgo(-n, 12).toISOString().slice(0, 10);
+    for (const [who, from, to, reason] of [
+      ["jroux", 1, 2, "Formation habilitation électrique"],
+      ["mlefevre", 3, 7, "Congés"],
+    ] as const) {
+      await tx`insert into technician_absences (technician_id, starts_on, ends_on, reason) values (${tech[who]}, ${day(from)}, ${day(to)}, ${reason})`;
     }
 
     // Demandes d'intervention
