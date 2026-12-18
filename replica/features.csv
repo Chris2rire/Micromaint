@@ -60,7 +60,7 @@ Demande d'achat commande réception,achats,should,yes,no,S24 ; la réception cr�
 Fournisseurs et prix par article,achats,should,yes,no,S25
 Contrats de garantie entretien sous-traitance,contrats,could,yes,no,S25
 Budgets de maintenance,achats,could,yes,no,
-Intervenants avec coût horaire,ressources,must,yes,partial,S26 | créés depuis Paramétrage > Utilisateurs ; écran S26 à venir
+Intervenants avec coût horaire,ressources,must,yes,yes,"S26 | liste, fiche, création d'intervenants sans compte, capacité par jour, absences"
 Compétences et habilitations avec date d'expiration,ressources,should,yes,no,S26
 Indicateurs MTBF MTTR disponibilité,analyses,must,yes,no,S27
 Coûts par équipement (main-d'œuvre pièces sous-traitance),analyses,should,yes,no,S27
@@ -78,3 +78,4 @@ Hébergement SaaS et certification ISO 27001,plateforme,could,yes,skip,service e
 Module FM (multi-clients devis factures SLA),FM,could,yes,skip,autre produit
 Marque logo textes et écrans DIMO Maint,marque,must,yes,skip,propriété de DIMO ; identité propre via /replica-brand
 Support éditeur et formation,service,could,yes,skip,service et non fonction
+Absences et congés des intervenants,ressources,should,yes,yes,"S26 | saisie, chevauchement refusé, BT prévus signalés, visibles dans le planning S12"

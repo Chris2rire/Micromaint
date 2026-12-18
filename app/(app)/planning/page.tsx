@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, CalendarOff, ChevronLeft, ChevronRight } from "lucide-react";
 import { can, requirePermission } from "@/lib/auth";
 import { addDays, getPlanning, todayParis, mondayOf } from "@/lib/data/planning";
 import { Button } from "@/components/ui/button";
@@ -45,6 +45,13 @@ export default async function PlanningPage({
       <PageHeader
         title="Planning"
         description="Répartissez les bons de travail entre les intervenants, jour par jour."
+        actions={
+          can(user, "technicians", "read") && (
+            <Button asChild variant="secondary">
+              <Link href="/intervenants"><CalendarOff /> Absences</Link>
+            </Button>
+          )
+        }
       />
 
       <div className="flex flex-wrap items-center gap-3">
@@ -101,6 +108,7 @@ export default async function PlanningPage({
           scheduled={data.scheduled}
           backlog={data.backlog}
           canEdit={canEdit}
+          linkTechnicians={can(user, "technicians", "read")}
         />
       )}
     </div>

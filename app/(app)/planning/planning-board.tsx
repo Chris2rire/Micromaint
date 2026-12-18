@@ -22,6 +22,7 @@ type Props = {
   scheduled: PlanningItem[];
   backlog: PlanningItem[];
   canEdit: boolean;
+  linkTechnicians?: boolean;
 };
 
 type Move = { id: string; technicianId: string | null; day: string | null };
@@ -40,7 +41,7 @@ const priorityBar: Record<number, string> = {
   4: "border-l-border-strong",
 };
 
-export function PlanningBoard({ days, today, technicians, absences, scheduled, backlog, canEdit }: Props) {
+export function PlanningBoard({ days, today, technicians, absences, scheduled, backlog, canEdit, linkTechnicians }: Props) {
   const toast = useToast();
   const [, startTransition] = React.useTransition();
   const [dragId, setDragId] = React.useState<string | null>(null);
@@ -287,7 +288,11 @@ export function PlanningBoard({ days, today, technicians, absences, scheduled, b
               return (
                 <tr key={t.id} className="border-b border-border last:border-b-0">
                   <th scope="row" className="sticky left-0 z-10 bg-bg px-3 py-2 text-left align-top font-normal">
-                    <span className="block truncate font-medium">{t.fullName}</span>
+                    {linkTechnicians ? (
+                      <Link href={`/intervenants/${t.id}`} className="block truncate font-medium text-text hover:text-accent hover:underline">{t.fullName}</Link>
+                    ) : (
+                      <span className="block truncate font-medium">{t.fullName}</span>
+                    )}
                     {t.team && <span className="block truncate text-xs text-muted">{t.team}</span>}
                     <span className={cn("mt-1 block text-xs tabular", cap && wl > cap ? "font-medium text-danger" : "text-muted")}>
                       {wl ? fmtMinutes(wl) : "0 h"} / {cap ? fmtMinutes(cap) : "0 h"}

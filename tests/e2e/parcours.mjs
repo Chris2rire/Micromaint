@@ -105,7 +105,7 @@ let woUrl;
   await p.getByLabel("Ce qui a été fait").fill("Silentbloc du moteur cassé, remplacé. Serrage des fixations. Essai à vide puis en charge : vibrations normales.");
   await p.getByLabel("Arrêt de production causé").fill("45");
   await p.getByRole("button", { name: "Enregistrer le brouillon" }).click();
-  await p.getByText("Compte rendu enregistré").waitFor(); step("F03 compte rendu enregistré");
+  await p.getByText("Compte rendu enregistré").first().waitFor(); step("F03 compte rendu enregistré");
   await shot(p, "S11-820");
   await p.getByRole("button", { name: "Clôturer" }).click();
   await p.getByRole("dialog").getByRole("button", { name: "Clôturer le BT" }).click();
